@@ -1,0 +1,12 @@
+package com.example.markingpapers.mapper;
+
+import com.example.markingpapers.pojo.Homework;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+@Mapper
+public interface HomeworkMapper {
+
+    public void insertOne(@Param("homework") Homework homework);
+
+}
