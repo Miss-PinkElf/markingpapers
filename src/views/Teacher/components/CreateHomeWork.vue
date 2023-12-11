@@ -1,79 +1,69 @@
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script setup>
+import { ref } from 'vue';
+import { addHomework } from '@/apis/teacher';
+import moment from 'moment';
 
-// do not use same name with ref
-const form = reactive({
-  name: '',
-  region: '',
-  date1: '',
-  date2: '',
-  delivery: false,
-  type: [],
-  resource: '',
-  desc: '',
-})
+const homeworkInfo = ref({
+  teacher_id:"1",
+  title: '',
+  content: '',
+  begin_time: '',
+  class_id: 1,
+  class_name:'123',
+  end_time: '',
+  file: null // 初始化为 null
+});
+const range_time = ref([]);
+const formatDateTime = (date) => {
+  return moment(date).format('YYYY-MM-DDTHH:mm:ss');
+};
 
-const onSubmit = () => {
-  console.log('submit!')
-}
+const Submit = async () => {
+  // 更新时间范围
+  homeworkInfo.value.begin_time = formatDateTime(range_time[0]);
+  homeworkInfo.value.end_time = formatDateTime(range_time[1]);
+
+  // 提交作业信息
+  try {
+    const response = await addHomework(homeworkInfo.value);
+    console.log(response); // 处理响应
+  } catch (error) {
+    console.error(error); // 处理错误
+  }
+};
+
+const handleUploadChange = (file, fileList) => {
+  // 更新 homeworkInfo.file 为选择的文件
+  if (fileList.length > 0) {
+    homeworkInfo.value.file = fileList[0].raw;
+    console.log("file : ",homeworkInfo.value.file);
+  }
+};
 </script>
-<template>
-    <el-form :model="form" label-width="120px">
-      <el-form-item label="Activity name">
-        <el-input v-model="form.name" />
-      </el-form-item>
-      <el-form-item label="Activity zone">
-        <el-select v-model="form.region" placeholder="please select your zone">
-          <el-option label="Zone one" value="shanghai" />
-          <el-option label="Zone two" value="beijing" />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="Activity time">
-        <el-col :span="11">
-          <el-date-picker
-            v-model="form.date1"
-            type="date"
-            placeholder="Pick a date"
-            style="width: 100%"
-          />
-        </el-col>
-        <el-col :span="2" class="text-center">
-          <span class="text-gray-500">-</span>
-        </el-col>
-        <el-col :span="11">
-          <el-time-picker
-            v-model="form.date2"
-            placeholder="Pick a time"
-            style="width: 100%"
-          />
-        </el-col>
-      </el-form-item>
-      <el-form-item label="Instant delivery">
-        <el-switch v-model="form.delivery" />
-      </el-form-item>
-      <el-form-item label="Activity type">
-        <el-checkbox-group v-model="form.type">
-          <el-checkbox label="Online activities" name="type" />
-          <el-checkbox label="Promotion activities" name="type" />
-          <el-checkbox label="Offline activities" name="type" />
-          <el-checkbox label="Simple brand exposure" name="type" />
-        </el-checkbox-group>
-      </el-form-item>
-      <el-form-item label="Resources">
-        <el-radio-group v-model="form.resource">
-          <el-radio label="Sponsor" />
-          <el-radio label="Venue" />
-        </el-radio-group>
-      </el-form-item>
-      <el-form-item label="Activity form">
-        <el-input v-model="form.desc" type="textarea" />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="onSubmit">Create</el-button>
-        <el-button>Cancel</el-button>
-      </el-form-item>
-    </el-form>
-  </template>
-  
 
-  
+<template>
+  <el-form :model="homeworkInfo" label-width="70px" style="margin-left: 50px; margin-top: 20px;">
+    <el-form-item label="Title">
+      <el-input v-model="homeworkInfo.title" />
+    </el-form-item>
+    <el-form-item label="时间">
+      <el-date-picker v-model="range_time" type="datetimerange" start-placeholder="开始日期" end-placeholder="结束日期"
+      format="YYYY-MM-DDTHH:mm:ss" style="width: 200px;" />
+    </el-form-item>
+    <el-form-item label="Content">
+      <el-input v-model="homeworkInfo.content" type="textarea" style="width:300px;"/>
+    </el-form-item>
+    <el-form-item label="文件">
+      <el-upload
+        class="upload-demo"
+        :on-change="handleUploadChange"
+        :auto-upload="false">
+        <el-button slot="trigger" size="small" type="primary">选择文件</el-button>
+      </el-upload>
+    </el-form-item>
+    <el-form-item>
+      <el-button type="primary" @click="Submit">提交</el-button>
+      <el-button>取消</el-button>
+    </el-form-item>
+  </el-form>
+</template>

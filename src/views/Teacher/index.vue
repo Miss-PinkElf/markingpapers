@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { Menu as IconMenu, Message, Setting } from '@element-plus/icons-vue'
-
+import router from '@/router';
 const item = {
   date: '2016-05-02',
   name: 'Tom',
@@ -20,7 +20,7 @@ const tableData = ref(Array.from({ length: 20 }).fill(item))
             </template>
             <el-menu-item-group>
               <template #title>Group 1</template>
-              <el-menu-item index="1-1">Option 1</el-menu-item>
+              <el-menu-item index="1-1" @click="$router.replace('/addHomework')">添加作业</el-menu-item>
               <el-menu-item index="1-2">Option 2</el-menu-item>
             </el-menu-item-group>
             <el-menu-item-group title="Group 2">
@@ -90,11 +90,7 @@ const tableData = ref(Array.from({ length: 20 }).fill(item))
 
       <el-main>
         <el-scrollbar>
-          <el-table :data="tableData">
-            <el-table-column prop="date" label="Date" width="140" />
-            <el-table-column prop="name" label="Name" width="120" />
-            <el-table-column prop="address" label="Address" />
-          </el-table>
+            <RouterView/>
         </el-scrollbar>
       </el-main>
     </el-container>
