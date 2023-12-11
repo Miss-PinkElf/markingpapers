@@ -1,0 +1,35 @@
+admin(root)  teacher  student
+
+one-person table
+ have
+ {
+    person_id {teacher_id student_id}
+    name
+    realName
+
+
+ }
+
+ one-relation table
+ (这张关系表可以是 交作业的表 老师 学生 班级  是三个多对多关系 （其实有了多值依赖 修改比较难受 ）)
+ （实际上
+    只有作业修改相对比较频繁
+ ）
+ have
+ {
+    teacher_id
+    student_id
+    class_id ?
+    homework_id ?
+ }
+{
+     teacher_id
+     student_id
+     class_id ?
+}
+ or
+ sub div -> table
+ {
+  teacher_id
+  student_id
+ }
