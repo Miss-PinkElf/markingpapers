@@ -1,7 +1,7 @@
-<script lang="ts" setup>
+<script  setup>
 import { ref } from 'vue'
 import { Menu as IconMenu, Message, Setting } from '@element-plus/icons-vue'
-import router from '@/router';
+
 const item = {
   date: '2016-05-02',
   name: 'Tom',

@@ -4,6 +4,8 @@ import Layout from '@/views/Layout/index.vue'
 import Login from '@/views/Login/index.vue'
 import Teacher from '@/views/Teacher/index.vue'
 import addHomework from '@/views/Teacher/components/CreateHomeWork.vue'
+import addHomework from '@/views/Student/components/LookHomework.vue'
+import Student from '@/views/Student/index.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -28,14 +30,22 @@ const router = createRouter({
             {
               path: '',
               component:addHomework
-           }
-
-            
-           
-            
+           } 
           ]
           
+        },
+        {
+          path: 'stu',
+          component: Student,
+          children: [
+            {
+              path: 'lookHomework',
+              component:LookHomework
+            }
+
+          ]
         }
+
 
 
 

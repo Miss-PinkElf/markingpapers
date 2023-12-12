@@ -14,6 +14,7 @@ const homeworkInfo = ref({
   file: null // 初始化为 null
 });
 const range_time = ref([]);
+//时间格式和后端对应
 const formatDateTime = (date) => {
   return moment(date).format('YYYY-MM-DDTHH:mm:ss');
 };
