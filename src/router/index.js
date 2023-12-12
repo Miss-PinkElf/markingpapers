@@ -4,7 +4,7 @@ import Layout from '@/views/Layout/index.vue'
 import Login from '@/views/Login/index.vue'
 import Teacher from '@/views/Teacher/index.vue'
 import addHomework from '@/views/Teacher/components/CreateHomeWork.vue'
-import addHomework from '@/views/Student/components/LookHomework.vue'
+import LookHomework from '@/views/Student/components/LookHomework.vue'
 import Student from '@/views/Student/index.vue'
 
 const router = createRouter({
