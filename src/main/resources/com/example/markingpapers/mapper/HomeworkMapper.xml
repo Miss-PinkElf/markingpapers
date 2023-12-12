@@ -19,6 +19,10 @@
         VALUES (#{homework.teacher_id}, #{homework.class_id}, #{homework.class_name}, #{homework.title},
                 #{homework.content}, #{homework.begin_time}, #{homework.end_time},#{homework.file})
     </insert>
+    <select id="queryAll" resultType="com.example.markingpapers.pojo.Homework" resultMap="homeworkMap">
+        select *
+        from markingpapers.homeworklist;
+    </select>
 
 
 </mapper>

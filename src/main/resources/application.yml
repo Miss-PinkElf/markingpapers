@@ -8,6 +8,9 @@ spring:
     multipart:
       max-file-size: 100MB
       max-request-size: 1000MB
+  web:
+    resources:
+      static-locations: file:///D:/BaiduNetdiskDownload/image/
 mybatis:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
