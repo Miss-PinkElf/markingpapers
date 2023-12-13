@@ -8,7 +8,7 @@ import router from '@/router';
         <el-header > 
           <label @click="router.replace({path:'/login'})"> 爱莉希雅</label> 
         </el-header>
-        <el-main style="height: 1000px;">
+        <el-main style="height: 1000px; width: 1300px;">
           <RouterView/>
         </el-main>
         <el-footer>Footer</el-footer>

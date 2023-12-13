@@ -3,6 +3,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Layout from '@/views/Layout/index.vue'
 import Login from '@/views/Login/index.vue'
 import Teacher from '@/views/Teacher/index.vue'
+import Home from '@/views/Home/index.vue'
+import courseList from '@/views/Home/components/courseList.vue'
 import addHomework from '@/views/Teacher/components/CreateHomeWork.vue'
 import LookHomework from '@/views/Student/components/LookHomework.vue'
 import Student from '@/views/Student/index.vue'
@@ -18,6 +20,16 @@ const router = createRouter({
         {
           path: '/login',
           component:Login
+        },
+        {
+          path: '/home',
+          component: Home,
+          children: [
+            {
+              path: '/courseList',
+              component:courseList
+            },
+          ]
         },
         {
           path: '/teacher',
