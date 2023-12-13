@@ -8,13 +8,16 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Person {
+
     String id;
     String password;
-    int status;
-
-    public Person(String id, String password) {
-        this.id = id;
-        this.password = password;
-    }
+    String realName;
+    String school;
+    String college;
+    String real_class;
+    String slogan;
+    String name;
+    String email;
+    Integer status;
 
 }

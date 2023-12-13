@@ -43,7 +43,7 @@ course表
 id name
 
 人 参加了 哪些课 创建了哪些课
-person_id  course_id  status
+person_id  course_id  course_name  status
 
 因为 course_id 唯一
 

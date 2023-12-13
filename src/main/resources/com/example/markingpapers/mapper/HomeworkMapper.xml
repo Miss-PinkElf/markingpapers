@@ -6,18 +6,16 @@
 
     <resultMap id="homeworkMap" type="com.example.markingpapers.pojo.Homework">
         <result column="id" property="id"/>
-        <result column="teacher_id" property="teacher_id"/>
+
         <result column="class_id" property="class_id"/>
-        <result column="class_name" property="class_name"/>
+
         <result column="title" property="title"/>
         <result column="content" property="content"/>
         <result column="begin_time" property="begin_time"/>
         <result column="end_time" property="end_time"/>
     </resultMap>
     <insert id="insertOne" keyProperty="id" useGeneratedKeys="true">
-        insert into markingpapers.homeworklist(teacher_id, class_id, class_name, title, content, begin_time, end_time,path)
-        VALUES (#{homework.teacher_id}, #{homework.class_id}, #{homework.class_name}, #{homework.title},
-                #{homework.content}, #{homework.begin_time}, #{homework.end_time},#{homework.file})
+
     </insert>
     <select id="queryAll" resultType="com.example.markingpapers.pojo.Homework" resultMap="homeworkMap">
         select *

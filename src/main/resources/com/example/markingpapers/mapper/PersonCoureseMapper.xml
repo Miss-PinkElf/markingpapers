@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.markingpapers.mapper.PersonCourseMapper">
+
+   <resultMap id="personCourseMap" type="com.example.markingpapers.pojo.PersonCourse">
+       <result column="person_id" property="person_id"/>
+       <result column="course_id" property="course_id"/>
+       <result column="course_name" property="course_name"/>
+       <result column="status" property="status"/>
+   </resultMap>
+    <select id="selectByPersonId" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
+
+        select *
+        from markingpapers.person_course where person_id=#{PersonId};
+
+    </select>
+
+
+</mapper>
