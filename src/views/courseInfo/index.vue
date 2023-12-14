@@ -17,13 +17,8 @@ const imageSrc = new URL('../views/Layout/image.jpg', import.meta.url).href;
 
 
 <template>
-    <el-container class="layout-container-demo" style="height: 700px">
-
-
-       
-
-
-      <el-aside width="200px">
+    <el-container class="layout-container-demo" style="height: 700px ">
+      <el-aside width="200px" style="margin-left: 0px;">
         <el-header style="text-align: right; font-size: 12px">
           <div class="toolbar">
             <el-avatar :size="50" :src=imageSrc />
@@ -38,7 +33,7 @@ const imageSrc = new URL('../views/Layout/image.jpg', import.meta.url).href;
               </template>
               <el-menu-item-group>
                 <template #title>Group 1</template>
-                <el-menu-item index="1-1"  @click="$router.push({path:`/homework/${id}`})">作业</el-menu-item>
+                <el-menu-item index="1-1"  @click="$router.push({path:`/homeworkList/${id}`})">作业</el-menu-item>
                 <el-menu-item index="1-2">Option 2</el-menu-item>
               </el-menu-item-group>
               <el-menu-item-group title="Group 2">
@@ -103,6 +98,7 @@ const imageSrc = new URL('../views/Layout/image.jpg', import.meta.url).href;
   <style scoped>
   .layout-container-demo .el-header {
     position: relative;
+    margin-left: 0px;
     background-color: var(--el-color-primary-light-7);
     color: var(--el-text-color-primary);
   }

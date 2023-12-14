@@ -3,12 +3,12 @@ import router from '@/router';
 </script>
 
 <template>
-    <div class="common-layout">
-      <el-container>
+    <div class="common-layout" style="margin-left: 0px;">
+      <el-container style="margin-left: 0px;">
         <el-header > 
           <label @click="router.replace({path:'/login'})"> 爱莉希雅</label> 
         </el-header>
-        <el-main style="height: 1000px; width: 1300px;">
+        <el-main  style="height: 1000px; width: 1300px; margin-left: 0px;">
           <RouterView/>
         </el-main>
         <el-footer>Footer</el-footer>
