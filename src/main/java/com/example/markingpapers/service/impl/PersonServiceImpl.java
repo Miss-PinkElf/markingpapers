@@ -1,0 +1,19 @@
+package com.example.markingpapers.service.impl;
+
+import com.example.markingpapers.mapper.PersonMapper;
+import com.example.markingpapers.pojo.Person;
+import com.example.markingpapers.service.PersonService;
+import jakarta.annotation.Resource;
+import org.springframework.stereotype.Service;
+
+@Service
+public class PersonServiceImpl implements PersonService {
+
+
+    @Resource(name = "personMapper")
+    PersonMapper personMapper;
+    @Override
+    public Person selectByIdAndPwd(Person person) {
+        return personMapper.Login(person);
+    }
+}

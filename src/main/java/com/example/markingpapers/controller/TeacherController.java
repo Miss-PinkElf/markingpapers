@@ -33,8 +33,8 @@ public class TeacherController {
        
         System.out.println("---file upload :--- ");
         String filePath=LocalUpLoadUtils.Upload(file);
-        Homework homework=new Homework(teacher_id,class_id,class_name,title,content,beginTime,endTime,filePath);
-        homeworkService.addOne(homework);
+        //Homework homework=new Homework(teacher_id,class_id,class_name,title,content,beginTime,endTime,filePath);
+        //homeworkService.addOne(homework);
         return Result.success();
     }
 

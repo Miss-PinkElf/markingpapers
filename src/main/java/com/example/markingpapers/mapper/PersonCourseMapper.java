@@ -9,5 +9,7 @@ import java.util.List;
 @Mapper
 public interface PersonCourseMapper {
 
-    public List<PersonCourse> selectByPersonId(@Param("PersonId") Integer PersonId);
+  public List<PersonCourse> selectByPerson_id(@Param("id") Integer id);
+
+  public List<PersonCourse> selectAll();
 }

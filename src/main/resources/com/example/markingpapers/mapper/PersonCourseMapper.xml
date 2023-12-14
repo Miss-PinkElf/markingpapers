@@ -5,16 +5,20 @@
 <mapper namespace="com.example.markingpapers.mapper.PersonCourseMapper">
 
    <resultMap id="personCourseMap" type="com.example.markingpapers.pojo.PersonCourse">
-       <result column="person_id" property="person_id"/>
        <result column="course_id" property="course_id"/>
+       <result column="person_id" property="person_id"/>
        <result column="course_name" property="course_name"/>
        <result column="status" property="status"/>
+       <result column="imageSrc" property="imageSrc"/>
    </resultMap>
-    <select id="selectByPersonId" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
 
+    <select id="selectByPerson_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
         select *
-        from markingpapers.person_course where person_id=#{PersonId};
-
+        from markingpapers.person_course where person_id=#{id};
+    </select>
+    <select id="selectAll" resultType="com.example.markingpapers.pojo.PersonCourse">
+        select *
+        from markingpapers.person_course;
     </select>
 
 

@@ -18,4 +18,11 @@ public class Homework {
     LocalDateTime begin_time;
     LocalDateTime end_time;
     Integer status;
+
+    public Homework(Integer id, String title, LocalDateTime begin_time, LocalDateTime end_time) {
+        this.id = id;
+        this.title = title;
+        this.begin_time = begin_time;
+        this.end_time = end_time;
+    }
 }

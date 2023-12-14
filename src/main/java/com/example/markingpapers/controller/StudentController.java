@@ -14,10 +14,6 @@ public class StudentController {
 
     @Resource(name = "homeworkImpl")
     HomeworkService homeworkService;
-    @GetMapping("queryAll")
-    public Result queryAll()
-    {
-        return Result.success(homeworkService.queryAll());
-    }
+
 
 }

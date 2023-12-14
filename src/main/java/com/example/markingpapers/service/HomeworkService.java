@@ -7,5 +7,5 @@ import java.util.List;
 public interface HomeworkService {
     public void addOne(Homework homework);
 
-    public List<Homework> queryAll();
+    public List<Homework> queryAllByCourseId(Integer course_id);
 }

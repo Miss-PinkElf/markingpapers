@@ -8,14 +8,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PersonCourse {
-
-    String person_id;
     Integer course_id;
+    String person_id;
     String course_name;
     Integer status;
     String imageSrc;
-
-
-
-
 }

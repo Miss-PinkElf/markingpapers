@@ -12,8 +12,10 @@ import java.time.LocalDateTime;
 public class CourseHomeWork {
 
     Integer id;
+    Integer homework_id;
     Integer course_id;
     Integer person_id;
+    String person_name;
     String content;
     Double score;
     LocalDateTime create_time;

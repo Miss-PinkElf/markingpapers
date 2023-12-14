@@ -14,6 +14,6 @@ public class PersonCourseImpl implements PersonCourseService {
     PersonCourseMapper personCourseMapper;
     @Override
     public List<com.example.markingpapers.pojo.PersonCourse> selectByPersonId(Integer id) {
-        return personCourseMapper.selectByPersonId(id);
+        return personCourseMapper.selectByPerson_id(id);
     }
 }

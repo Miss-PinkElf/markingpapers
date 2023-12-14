@@ -1,7 +1,8 @@
 # 老师添加作业
+# 哪个班级的哪个作业
 create table homeworkList
 (
-    id         integer,
+    id         integer primary key auto_increment,
     class_id   integer(20),
     title      varchar(50),
     content    varchar(500),
@@ -10,18 +11,20 @@ create table homeworkList
     status INTEGER
 );
 
+# 知道 是谁 上了什么课 是加入这门课还是管理这门课
 create table person_course(
 
     person_id varchar(20),
-    course_id INTEGER,
+    course_id INTEGER primary key auto_increment,
     course_name varchar(30),
     status INTEGER,
-    imageSrc varchar(50)
+    imageSrc varchar(50) comment '多余的？？'
 
 );
-
+# 知道 是谁 交了哪个班的什么作业
 create table course_homework(
-    id integer ,
+    id integer primary key auto_increment,
+    homework_id INTEGER,
     course_id integer,
     person_id varchar(20),
     person_name varchar(10),
@@ -40,6 +43,7 @@ create table  person(
     slogan varchar(30),
     name varchar(20),
     email varchar(20),
+    imgSrc varchar(50),
     status INTEGER
 )
 

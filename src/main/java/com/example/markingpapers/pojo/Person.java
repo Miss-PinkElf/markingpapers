@@ -18,6 +18,7 @@ public class Person {
     String slogan;
     String name;
     String email;
+    String imgSrc;
     Integer status;
 
 }

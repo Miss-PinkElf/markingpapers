@@ -21,7 +21,11 @@ public class HomeworkImpl implements HomeworkService {
     }
 
     @Override
-    public List<Homework> queryAll() {
-        return homeworkMapper.queryAll();
+    public List<Homework> queryAllByCourseId(Integer course_id) {
+
+        return homeworkMapper.queryAllByCourseId(course_id);
+
     }
+
+
 }
