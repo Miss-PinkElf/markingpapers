@@ -1,14 +1,37 @@
+<script setup>
+import { onMounted, ref } from 'vue';
+import { useUserStore } from '@/stores/userStore';
+import { useRouter } from 'vue-router';
+const router = useRouter();
+// 假设 courses 是一个包含课程信息的数组
+const courses = ref([]);
+const getCourseList = async () => {
+  const { getUserCourseList } = useUserStore();
+  const res = await getUserCourseList();
+  courses.value = res.data.data;
+  console.log("courses : ",courses.value);
+}
+const LookDetail = (id) => {
+  console.log("course_id : ", id);
+  router.push({path:`/courseInfo/${id}`})
+  
+}
+onMounted(() => {
+  getCourseList();
+})
+
+</script>
+
 <template>
     <el-row :gutter="20">
       <!-- 循环遍历课程或项目数组 -->
       <el-col :span="6" v-for="item in courses" :key="item.id">
         <el-card style="margin-top: 10px;">
-          <img :src="item.image" class="image" />
+          <img :src="item.imageSrc" class="image" />
           <div style="padding: 14px">
-            <span>{{ item.title }}</span>
+            <span>{{ item.course_name }}</span>
             <div class="bottom clearfix">
-              <time class="time">{{ item.date }}</time>
-              <el-button type="text" class="button">查看详情</el-button>
+              <el-button type="text" class="button" @click="LookDetail(item.course_id)">查看详情</el-button>
             </div>
           </div>
         </el-card>
@@ -16,53 +39,7 @@
     </el-row>
 </template>
   
-  <script setup>
-  import { ref } from 'vue';
 
-  // 假设 courses 是一个包含课程信息的数组
-  const courses = ref([
-        {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        },
-        {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        },
-        {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        },
-        {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        },
-        {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        },
-        {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        },
-        {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        },
-        {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        }, {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        },
-        {
-            image: '/public/courseImage.png',
-        title:'HuTao'
-        },
-    // ...您的课程或项目数据
-  ]);
-  </script>
   
   <style scoped>
   .image {

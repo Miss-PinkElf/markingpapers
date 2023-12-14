@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-
+import { useUserStore } from '@/stores/userStore';
 const PersonInfo = ref({
   id: '',
   password: ''
@@ -20,13 +20,10 @@ const onSubmit = async () => {
   personForm.value.validate(async (valid) => {
     if (valid) {
       const UserStore = useUserStore();
-      const res = await UserStore.getUserInfo({ account: PersonInfo.value.id, password: PersonInfo.value.password });
+      const res = await UserStore.getUserInfoLogin(PersonInfo.value);
       console.log("res : ", res);
-      if (res.code === 1) {
-        if (res.data.status === 0)
-          router.replace({ path: '/stu' })
-        else
-          router.replace({ path: '/teacher' })
+      if (res.data.code === 1) {
+        router.replace({ path: '/home' })
       }
 
     }
@@ -38,12 +35,12 @@ const onSubmit = async () => {
 <template>
   <el-form :model="PersonInfo" label-width="120px" :rules="rules" ref="personForm">
     <el-form-item label="id" prop="id">
-      <el-input v-model="PersonInfo.id" />
+      <el-input v-model="PersonInfo.id" style="width: 200px;" />
     </el-form-item>
 
     <el-form-item label="密码" prop="password">
 
-      <el-input v-model="PersonInfo.password" />
+      <el-input v-model="PersonInfo.password"  style="width:200px;" />
     </el-form-item>
 
     <el-form-item>

@@ -4,6 +4,8 @@ import Layout from '@/views/Layout/index.vue'
 import Login from '@/views/Login/index.vue'
 import Teacher from '@/views/Teacher/index.vue'
 import Home from '@/views/Home/index.vue'
+import CourseInfo from '@/views/courseInfo/index.vue'
+import Homework from '@/views/courseInfo/components/homeworkList.vue'
 import courseList from '@/views/Home/components/courseList.vue'
 import addHomework from '@/views/Teacher/components/CreateHomeWork.vue'
 import LookHomework from '@/views/Student/components/LookHomework.vue'
@@ -26,9 +28,29 @@ const router = createRouter({
           component: Home,
           children: [
             {
+              path: '/',
+              component:courseList
+            },
+            {
               path: '/courseList',
               component:courseList
             },
+          ]
+        },
+        {
+          path: '/courseInfo/:id',
+          component: CourseInfo,
+          children: [
+
+            {
+              path: '',
+              component:Homework
+          },
+            {
+              path: '/homework/:id',
+              component:Homework
+            },
+            
           ]
         },
         {
