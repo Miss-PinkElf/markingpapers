@@ -14,37 +14,25 @@ const router = useRouter();
 const goHomeworkDetail = () => {
   try {
 
-    const { userInfo } = useUserStore();
+  const { userInfo } = useUserStore();
   const person_id = userInfo.data.id;
   console.log("person_id", person_id);
   console.log("courseHomework",props.courseHomework?.id);
 
   router.push({
     name: 'homework-Detail',
-    state: {
-      person_id: person_id,
+    params:{ person_id: person_id,
       course_id: props.courseHomework.class_id,
-      homework_id:props.courseHomework.id
-     
-    }
+      homework_id:props.courseHomework.id},
 
   });
-    // ... 你的代码 ...
+  // 状态参数不能用 ？？？？？
   } catch (error) {
     console.error('Error in goHomeworkDetail:', error);
   }
-
-
-  
-
-
 }
 onMounted(() => {
-  try {
-    console.log(courseHomework);
- } catch (error) {
-  console.log(error);
- }
+  
 })
 </script>
 

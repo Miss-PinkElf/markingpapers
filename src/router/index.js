@@ -55,7 +55,7 @@ const router = createRouter({
           ]
         },
         {
-          path: '/homeworkDetail',
+          path: '/person/:person_id/course/:course_id/homework/:homework_id',
           name: 'homework-Detail',
           component:HomeworkDetail
         },
