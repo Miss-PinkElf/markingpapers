@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router'
 import { useUserStore } from '@/stores/userStore'
-import HomeworkItem from '@/views/courseInfo/components/homework.vue'
+import HomeworkItem from '@/views/courseInfo/components/homeworkItem.vue'
 const route = useRoute();
 const homeworkList = ref([]);
 const getHomeworkList = async () => {
@@ -22,7 +22,6 @@ onMounted(() => {
 
 <template>
     <div>
-        
         <el-row v-for=" homework in homeworkList" :key="homework.id" :gutter="10">
             <HomeworkItem :courseHomework="homework"></HomeworkItem>
         </el-row>
