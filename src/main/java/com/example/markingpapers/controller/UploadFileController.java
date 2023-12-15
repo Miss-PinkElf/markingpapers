@@ -1,0 +1,20 @@
+package com.example.markingpapers.controller;
+
+import com.example.markingpapers.pojo.Result;
+import com.example.markingpapers.utils.LocalUpLoadUtils;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+
+@RestController
+@RequestMapping("/upload")
+public class UploadFileController {
+    @PostMapping("/file")
+    public Result uploadFile(MultipartFile file) throws IOException {
+        String dest=LocalUpLoadUtils.Upload(file);
+        return Result.success("http://localhost:8080/"+dest);
+    }
+}

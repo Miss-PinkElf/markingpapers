@@ -10,4 +10,8 @@ import java.util.List;
 public interface CourseHomeworkMapper {
 
     public CourseHomeWork selectMyself(@Param("mySelf") CourseHomeWork mySelf);
+
+    public void insertAll(@Param("homework") CourseHomeWork homeWork);
+
+    public void update(@Param("homework") CourseHomeWork homeWork);
 }

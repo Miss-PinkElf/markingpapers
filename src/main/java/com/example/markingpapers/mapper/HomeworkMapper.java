@@ -14,4 +14,6 @@ public interface HomeworkMapper {
 
     public List<Homework> queryAllByCourseId(@Param("courseId") Integer courseId);
 
+    public Homework queryHomework(@Param("homework") Homework homework);
+
 }

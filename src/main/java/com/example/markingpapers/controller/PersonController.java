@@ -1,9 +1,7 @@
 package com.example.markingpapers.controller;
 
-import com.example.markingpapers.pojo.Homework;
-import com.example.markingpapers.pojo.Person;
-import com.example.markingpapers.pojo.PersonCourse;
-import com.example.markingpapers.pojo.Result;
+import com.example.markingpapers.pojo.*;
+import com.example.markingpapers.service.CourseHomeworkService;
 import com.example.markingpapers.service.HomeworkService;
 import com.example.markingpapers.service.PersonCourseService;
 import com.example.markingpapers.service.PersonService;
@@ -26,6 +24,9 @@ public class PersonController {
 
     @Resource(name = "homeworkImpl")
     HomeworkService homeworkService;
+
+    @Resource(name = "courseHomeworkServiceImpl")
+    CourseHomeworkService courseHomeworkService;
     @GetMapping("/courseList")
     public Result getCourseList(@RequestParam("id") Integer id)
     {
@@ -46,6 +47,37 @@ public class PersonController {
     {
         List<Homework> homeworkList=homeworkService.queryAllByCourseId(course_id);
         return Result.success(homeworkList);
+    }
+
+    @PostMapping("/queryMySelfHomework")
+    public Result queryMySelfHomework(@RequestBody CourseHomeWork queryHomework)
+    {
+        CourseHomeWork courseHomeWork=courseHomeworkService.queryMySelfHomework(queryHomework);
+        if(courseHomeWork==null)
+            courseHomeWork=new CourseHomeWork();
+        return  Result.success(courseHomeWork);
+    }
+
+    @PostMapping("/changeHomework")
+    public Result changeHomework(@RequestBody CourseHomeWork homeWork)
+    {
+
+        CourseHomeWork courseHomeWork=courseHomeworkService.queryMySelfHomework(homeWork);
+
+        if(courseHomeWork!=null)
+            courseHomeworkService.updateOne(homeWork);
+        else
+            courseHomeworkService.insertOne(homeWork);
+
+        return Result.success();
+    }
+
+    @PostMapping("/queryHomeworkContent")
+    public Result queryHomeworkContent(@RequestBody Homework homeworkInfo)
+    {
+        System.out.println("-------\n"+homeworkInfo);
+        Homework homework=homeworkService.queryHomework(homeworkInfo);
+        return  Result.success(homework);
     }
 
 

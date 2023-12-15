@@ -27,5 +27,10 @@ public class HomeworkImpl implements HomeworkService {
 
     }
 
+    @Override
+    public Homework queryHomework(Homework homework) {
+        return homeworkMapper.queryHomework(homework);
+    }
+
 
 }

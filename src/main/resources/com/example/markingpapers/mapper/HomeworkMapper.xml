@@ -24,9 +24,14 @@
         from markingpapers.homeworklist;
     </select>
     <select id="queryAllByCourseId" resultType="com.example.markingpapers.pojo.Homework" resultMap="homeworkMap">
-        select id,title,begin_time,end_time
+        select id,class_id,title,begin_time,end_time
         from markingpapers.homeworklist
         where class_id = #{courseId};
+    </select>
+    <select id="queryHomework" resultType="com.example.markingpapers.pojo.Homework">
+        select *
+        from markingpapers.homeworklist where class_id=#{homework.class_id}
+        and id=#{homework.id};
     </select>
 
 
