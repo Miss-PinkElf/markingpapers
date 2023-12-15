@@ -31,4 +31,27 @@ export const getHomeworkListAPI=(course_id) => {
     })
 
 }
+export const getCourseHomeworkMyself = (queryHomework) => {
+    return httpInstance({
+        url: '/Person/queryMySelfHomework',
+        method: 'POST',
+        data:queryHomework
+    })
+}
+
+export const uploadHomeworkAPI = (article) => {
+    return httpInstance({
+      url: 'Person/changeHomework',
+      method: 'POST',
+      data:article
+     })
+}
+//查询 老师布置的作业内容是什么
+export const queryHomework = (homeworkInfo) => {
+    return httpInstance({
+        url: '/Person/queryHomeworkContent',
+        method: 'POST',
+        data:homeworkInfo
+    })
+}
 
