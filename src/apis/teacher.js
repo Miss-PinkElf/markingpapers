@@ -21,3 +21,21 @@ export const addHomework = (homeworkInfo) => {
     }
   });
 };
+
+export const CreateHomeWorkAPI = (homeworkInfo) => {
+  return httpInstance({
+    url: 'Teacher/addHomework',
+    method: 'POST',
+    data:homeworkInfo
+  })
+}
+
+export const getPersonHomeworkListAPI = (course_id, homework_id) => {
+  return httpInstance({
+    url: '/Teacher/getHomeworkList',
+    params: {
+      course_id,
+      homework_id
+    }
+  })
+}

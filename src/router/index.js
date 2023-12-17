@@ -12,6 +12,13 @@ import LookHomework from '@/views/Student/components/LookHomework.vue'
 import Student from '@/views/Student/index.vue'
 import HomeworkDetail from '@/views/courseInfo/components/homeworkDetail.vue'
 
+import CourseInfoTeacher from '@/views/courseInfoTeacher/index.vue'
+import HomeworkListTeacher from '@/views/courseInfoTeacher/components/homeworkListTeacher.vue'
+import AddHomework from '@/views/courseInfoTeacher/components/addArticle.vue'
+import MarkingList from '@/views/courseInfoTeacher/components/markingList.vue'
+
+
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -24,6 +31,7 @@ const router = createRouter({
           path: '/login',
           component:Login
         },
+        //首页
         {
           path: '/home',
           component: Home,
@@ -38,6 +46,7 @@ const router = createRouter({
             },
           ]
         },
+        //正常的学生页面
         {
           path: '/courseInfo/:id',
           component: CourseInfo,
@@ -53,6 +62,30 @@ const router = createRouter({
             },
             
           ]
+        },
+        // 老师页面
+        {
+          path: '/courseInfoTeacher/:id',
+          component: CourseInfoTeacher,
+          children: [
+            {
+              path: '/homeworkListTeacher/:id',
+              component:HomeworkListTeacher
+            },
+
+          ]
+          
+        },
+        //addHomework
+        {
+          path: '/addHomework/:id',
+          component:AddHomework
+          
+        },
+        // 改作业
+        {
+          path: '/marking/:course_id/:homework_id',
+          component:MarkingList
         },
         {
           path: '/person/:person_id/course/:course_id/homework/:homework_id',
