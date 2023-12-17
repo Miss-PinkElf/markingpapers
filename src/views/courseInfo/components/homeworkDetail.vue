@@ -37,7 +37,7 @@ const getDetail = async () => {
 
 const initDetail =async () => {
   // 用来初始化 两个内容
-  console.log("props : ",homeworkDetail.value);
+  console.log("props homeworkDetail : ",homeworkDetail.value);
   homeworkDetailMyself.value = homeworkDetail.value;
   const homeworkInfo = {
     id: homeworkDetail.value.homework_id,
@@ -52,11 +52,12 @@ const initDetail =async () => {
 
 
 onMounted(async () => {
+
     await getDetail();
    await  initDetail();
    
     setTimeout(() => {
-    valueHtml.value = homeworkDetail.content;
+    valueHtml.value = homeworkDetail.value.content;
   }, 1500)
 })
 
@@ -148,10 +149,10 @@ const handleCreated = (editor) => {
 const submit = async () => {
   //console.log(toolbar.getConfig().toolbarKeys);
   const article = {
-    course_id: props.homeworkDetail.course_id,
-    homework_id: props.homeworkDetail.homework_id,
-    person_id: props.homeworkDetail.person_id,
-    person_name: '',
+    course_id: homeworkDetail.value.course_id,
+    homework_id: homeworkDetail.value.homework_id,
+    person_id: homeworkDetail.value.person_id,
+    person_name: userInfo.data.realName,
     content: valueHtml.value,
     score: '',
    
