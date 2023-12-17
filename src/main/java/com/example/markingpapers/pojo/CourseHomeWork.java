@@ -17,6 +17,7 @@ public class CourseHomeWork {
     String person_id;
     String person_name;
     String content;
+    String notes;
     Double score;
     LocalDateTime create_time;
 
