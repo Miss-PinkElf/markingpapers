@@ -1,6 +1,7 @@
 package com.example.markingpapers.service.impl;
 
 import com.example.markingpapers.mapper.PersonCourseMapper;
+import com.example.markingpapers.pojo.PersonCourse;
 import com.example.markingpapers.service.PersonCourseService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
@@ -8,12 +9,17 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class PersonCourseImpl implements PersonCourseService {
+public class PersonCourseServiceImpl implements PersonCourseService {
 
     @Resource(name = "personCourseMapper")
     PersonCourseMapper personCourseMapper;
     @Override
     public List<com.example.markingpapers.pojo.PersonCourse> selectByPersonId(Integer id) {
         return personCourseMapper.selectByPerson_id(id);
+    }
+
+    @Override
+    public List<PersonCourse> selectAllByCourse_id(Integer course_id) {
+        return personCourseMapper.selectAllByCourse_id(course_id);
     }
 }

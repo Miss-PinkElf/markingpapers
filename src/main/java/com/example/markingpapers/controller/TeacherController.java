@@ -1,8 +1,9 @@
 package com.example.markingpapers.controller;
 
-import com.example.markingpapers.pojo.Homework;
-import com.example.markingpapers.pojo.Result;
+import com.example.markingpapers.pojo.*;
+import com.example.markingpapers.service.CourseHomeworkService;
 import com.example.markingpapers.service.HomeworkService;
+import com.example.markingpapers.service.PersonCourseService;
 import com.example.markingpapers.utils.LocalUpLoadUtils;
 import jakarta.annotation.Resource;
 import org.springframework.http.ResponseEntity;
@@ -11,31 +12,48 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
-@RequestMapping("/teacher")
+@RequestMapping("/Teacher")
 public class TeacherController {
 
     @Resource(name = "homeworkImpl")
     HomeworkService homeworkService;
+
+    @Resource(name = "personCourseServiceImpl")
+    PersonCourseService personCourseService;
+
+    @Resource(name = "courseHomeworkServiceImpl")
+    CourseHomeworkService courseHomeworkService;
     @PostMapping("/addHomework")
-    public Result addHomework(
-            @RequestParam("title") String title,
-            @RequestParam("teacher_id") String teacher_id,
-            @RequestParam("class_id") Integer class_id,
-            @RequestParam("class_name") String class_name,
-            @RequestParam("content") String content,
-            @RequestParam("begin_time") LocalDateTime beginTime,
-            @RequestParam("end_time") LocalDateTime endTime,
-            @RequestParam(value = "file", required = false) MultipartFile file) throws IOException {
-        // 处理上传的数据
-        // ...
-       
-        System.out.println("---file upload :--- ");
-        String filePath=LocalUpLoadUtils.Upload(file);
-        //Homework homework=new Homework(teacher_id,class_id,class_name,title,content,beginTime,endTime,filePath);
-        //homeworkService.addOne(homework);
+    public Result addHomework(@RequestBody Homework homeworkInfo)
+    {
+
+        System.out.println(homeworkInfo);
+        homeworkService.addOne(homeworkInfo);
         return Result.success();
     }
 
+    @GetMapping ("/getHomeworkList")
+    public Result getHomeworkList(@RequestParam Integer course_id,@RequestParam Integer homework_id)
+    {
+        System.out.println("course_id : "+course_id+ " home_id : "+homework_id);
+
+        // 获取谁报了这门课  然后查 谁写了这门课的什么作业
+
+        List<CourseHomeWork> courseHomeWorkList=new ArrayList<>();
+        List<PersonCourse> personCourseList=personCourseService.selectAllByCourse_id(course_id);
+
+        for(PersonCourse x:personCourseList)
+        {
+            CourseHomeWork courseHomeWork=courseHomeworkService.selectAllByCourse_idAndHomework_id(course_id,homework_id,x.getPerson_id());
+            if(courseHomeWork==null)
+                courseHomeWork=new CourseHomeWork();
+        }
+
+
+        return Result.success();
+    }
 }

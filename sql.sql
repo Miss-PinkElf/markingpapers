@@ -45,6 +45,15 @@ create table  person(
     email varchar(20),
     imgSrc varchar(50),
     status INTEGER
-)
+);
+
+# 课程表
+create table courseList(
+    id INTEGER primary key auto_increment,
+    course_name varchar(20),
+    person_id varchar(20)
+
+);
+
 
 

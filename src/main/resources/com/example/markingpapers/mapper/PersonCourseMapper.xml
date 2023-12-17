@@ -21,5 +21,10 @@
         from markingpapers.person_course;
     </select>
 
+    <select id="selectAllByCourse_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
+        select *
+        from markingpapers.person_course where course_id=#{course_id};
+    </select>
+
 
 </mapper>

@@ -15,9 +15,11 @@
         <result column="end_time" property="end_time"/>
     </resultMap>
     <insert id="insertOne" keyProperty="id" useGeneratedKeys="true">
+
         insert into markingpapers.homeworklist(class_id, title, content, begin_time, end_time, status)
         VALUES (#{homework.class_id}, #{homework.title}, #{homework.content}, #{homework.begin_time},
                 #{homework.end_time}, #{homework.status})
+
     </insert>
     <select id="queryAll" resultType="com.example.markingpapers.pojo.Homework" resultMap="homeworkMap">
         select *

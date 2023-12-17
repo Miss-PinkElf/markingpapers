@@ -7,4 +7,6 @@ import java.util.List;
 public interface PersonCourseService {
 
     public List<PersonCourse> selectByPersonId(Integer id);
+
+    public List<PersonCourse> selectAllByCourse_id(Integer course_id);
 }

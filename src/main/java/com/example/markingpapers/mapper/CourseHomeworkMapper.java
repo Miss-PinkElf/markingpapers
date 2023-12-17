@@ -14,4 +14,6 @@ public interface CourseHomeworkMapper {
     public void insertAll(@Param("homework") CourseHomeWork homeWork);
 
     public void update(@Param("homework") CourseHomeWork homeWork);
+
+    public CourseHomeWork selectAllByCourse_idAndHomework_id(@Param("course_id") Integer course_id ,@Param("homework_id") Integer homework_id,@Param("person_id") String person_id);
 }

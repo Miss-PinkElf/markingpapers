@@ -9,4 +9,6 @@ public interface CourseHomeworkService {
     public void insertOne(CourseHomeWork courseHomeWork);
 
     public void updateOne(CourseHomeWork courseHomeWork);
+
+    public CourseHomeWork selectAllByCourse_idAndHomework_id(Integer course_id,Integer homework_id,String person_id);
 }

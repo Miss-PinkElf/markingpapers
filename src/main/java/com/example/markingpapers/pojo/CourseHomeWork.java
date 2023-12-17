@@ -14,10 +14,19 @@ public class CourseHomeWork {
     Integer id;
     Integer homework_id;
     Integer course_id;
-    Integer person_id;
+    String person_id;
     String person_name;
     String content;
     Double score;
     LocalDateTime create_time;
 
+    public CourseHomeWork(Integer homework_id, Integer course_id, String person_id, String person_name, String content, Double score, LocalDateTime create_time) {
+        this.homework_id = homework_id;
+        this.course_id = course_id;
+        this.person_id = person_id;
+        this.person_name = person_name;
+        this.content = content;
+        this.score = score;
+        this.create_time = create_time;
+    }
 }

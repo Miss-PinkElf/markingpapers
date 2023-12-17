@@ -12,4 +12,6 @@ public interface PersonCourseMapper {
   public List<PersonCourse> selectByPerson_id(@Param("id") Integer id);
 
   public List<PersonCourse> selectAll();
+
+  public List<PersonCourse> selectAllByCourse_id(@Param("course_id") Integer course_id);
 }

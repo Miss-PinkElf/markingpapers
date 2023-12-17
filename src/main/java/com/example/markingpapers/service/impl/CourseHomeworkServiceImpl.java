@@ -27,4 +27,9 @@ public class CourseHomeworkServiceImpl implements CourseHomeworkService {
     public void updateOne(CourseHomeWork courseHomeWork) {
         courseHomeworkMapper.update(courseHomeWork);
     }
+
+    @Override
+    public CourseHomeWork selectAllByCourse_idAndHomework_id(Integer course_id, Integer homework_id, String person_id) {
+       return courseHomeworkMapper.selectAllByCourse_idAndHomework_id(course_id,homework_id,person_id);
+    }
 }

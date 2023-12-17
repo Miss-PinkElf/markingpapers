@@ -25,4 +25,13 @@ public class Homework {
         this.begin_time = begin_time;
         this.end_time = end_time;
     }
+
+    public Homework(Integer class_id, String title, String content, LocalDateTime begin_time, LocalDateTime end_time, Integer status) {
+        this.class_id = class_id;
+        this.title = title;
+        this.content = content;
+        this.begin_time = begin_time;
+        this.end_time = end_time;
+        this.status = status;
+    }
 }
