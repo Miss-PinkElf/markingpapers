@@ -47,7 +47,7 @@
     </select>
     <select id="selectAllByCourse_idAndHomework_id" resultType="com.example.markingpapers.pojo.CourseHomeWork" resultMap="CourseHomeworkMap">
 
-        select person_id,person_name,score,create_time
+        select id, course_id, homework_id, person_id, person_name, score, create_time
         from markingpapers.course_homework where course_id=#{course_id} and homework_id=#{homework_id} and person_id=#{person_id};
 
     </select>

@@ -10,6 +10,7 @@
        <result column="course_name" property="course_name"/>
        <result column="status" property="status"/>
        <result column="imageSrc" property="imageSrc"/>
+       <result column="person_name" property="person_name"/>
    </resultMap>
 
     <select id="selectByPerson_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
@@ -23,7 +24,7 @@
 
     <select id="selectAllByCourse_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
         select *
-        from markingpapers.person_course where course_id=#{course_id};
+        from markingpapers.person_course where course_id=#{course_id} and status=0;
     </select>
 
 

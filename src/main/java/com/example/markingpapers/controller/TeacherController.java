@@ -50,10 +50,17 @@ public class TeacherController {
         {
             CourseHomeWork courseHomeWork=courseHomeworkService.selectAllByCourse_idAndHomework_id(course_id,homework_id,x.getPerson_id());
             if(courseHomeWork==null)
-                courseHomeWork=new CourseHomeWork();
+                courseHomeWork=new CourseHomeWork(homework_id,course_id,x.getPerson_id(), x.getPerson_name(), null,null,null);
+            else
+            {
+                courseHomeWork.setHomework_id(homework_id);
+
+
+            }
+            courseHomeWorkList.add(courseHomeWork);
         }
 
 
-        return Result.success();
+        return Result.success(courseHomeWorkList);
     }
 }

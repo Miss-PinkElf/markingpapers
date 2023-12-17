@@ -16,7 +16,7 @@ import java.util.List;
 @RequestMapping("/Person")
 public class PersonController {
 
-    @Resource(name = "personCourseImpl")
+    @Resource(name = "personCourseServiceImpl")
     PersonCourseService personCourseService;
 
     @Resource(name = "personServiceImpl")
