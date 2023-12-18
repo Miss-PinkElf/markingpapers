@@ -26,6 +26,7 @@ const goHomeworkDetail = () => {
       homework_id:props.courseHomework.id},
 
   });
+  
   // 状态参数不能用 ？？？？？
   } catch (error) {
     console.error('Error in goHomeworkDetail:', error);

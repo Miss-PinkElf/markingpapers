@@ -55,3 +55,29 @@ export const queryHomework = (homeworkInfo) => {
     })
 }
 
+export const queryCourseAPI = (course_id) => {
+    return httpInstance({
+        url: '/Person/queryCourse',
+        params: {
+            course_id
+        }
+    })
+}
+
+export const joinCourseAPI = (stuInfo) => {
+    return httpInstance({
+        url: '/Person/joinCourse',
+        method: 'POST',
+        data:stuInfo
+    })
+}
+
+export const isJoinAPI = (person_id, course_id) => {
+    return httpInstance({
+        url: '/Person/isJoin',
+        params: {
+            person_id,
+            course_id
+        }
+    })
+}

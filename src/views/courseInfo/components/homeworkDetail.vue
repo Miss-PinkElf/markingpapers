@@ -167,7 +167,7 @@ const submit = async () => {
 <template>
      <el-button @click="submit">提交</el-button>
 
-<div style="margin-left: 20%;" class="article-content" v-html="teacherHomework.content">
+<div style="margin-left:20px;" class="article-content" v-html="teacherHomework.content">
   </div>
 
 <div style="border: 1px solid #ccc">

@@ -39,3 +39,25 @@ export const getPersonHomeworkListAPI = (course_id, homework_id) => {
     }
   })
 }
+export const getHomeworkTeaContentAPI = (homeworkInfo) => {
+  return httpInstance({
+    url: '/Teacher/getHomeworkTeaContent',
+    method: 'POST',
+    data:homeworkInfo
+  })
+}
+
+export const getHomeworkStuContentAPI = (courseHomeWorkInfo) => {
+  return httpInstance({
+    url: '/Teacher/getHomeworkStuContent',
+    method: 'POST',
+    data:courseHomeWorkInfo
+  })
+}
+export const markingAPI = (scoreInfo) => {
+  return httpInstance({
+    url: '/Teacher/marking',
+    method: 'POST',
+    data:scoreInfo
+  })
+}

@@ -11,16 +11,30 @@ const getCourseList = async () => {
   courses.value = res.data.data;
   console.log("courses : ",courses.value);
 }
-const LookDetail = (id,status) => {
+const LookDetail = (id, status) => {
   console.log("course_id : ", id);
-  console.log("course_id : ", status);
-  if(status===0)
-    router.push({ path: `/courseInfo/${id}`})
+  console.log("status : ", status);
+
+  // 计算目标 URL
+  let path;
+  if (status === 0)
+    path = `/courseInfo/${id}`;
   else if (status === 1)
-    router.push({ path: `/courseInfoTeacher/${id}`})
-  
+    path = `/courseInfoTeacher/${id}`;
+
+  // 检查是否设置了路径
+  if (path) {
+    // 获取完整 URL
+    const fullPath = router.resolve({ path }).href;
+
+    // 在新标签页中打开 URL
+    window.open(fullPath, '_blank');
+  }
 }
+
 onMounted(() => {
+ 
+  console.log("useInfo");
   getCourseList();
 })
 

@@ -16,7 +16,6 @@ export const useUserStore = defineStore('user', () => {
         const res = await loginAPI(person);
         userInfo.value.data = res.data.data;
         console.log("userInfo : ", userInfo.value);
-
         return res;
     }
 
