@@ -10,9 +10,20 @@ export const loginAPI = (person) => {
 
 }
 
-export const getPersonCourseListAPI=(id) => {
+export const getPersonCourseListJoinedAPI=(id) => {
     return httpInstance({
-        url: '/Person/courseList',
+        url: '/Person/courseListJoined',
+        method:'GET',
+        params: {
+            id
+        }
+    })
+    
+}
+
+export const getPersonCourseListTaughtAPI=(id) => {
+    return httpInstance({
+        url: '/Person/courseListTaught',
         method:'GET',
         params: {
             id
@@ -79,5 +90,13 @@ export const isJoinAPI = (person_id, course_id) => {
             person_id,
             course_id
         }
+    })
+}
+export const createCourseAPI = (courseInfo) => {
+    
+    return httpInstance({
+        url: '/Person/createCourse',
+        method: 'POST',
+        data:courseInfo
     })
 }

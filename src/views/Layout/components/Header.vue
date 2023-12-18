@@ -7,7 +7,7 @@ import {isJoinAPI,joinCourseAPI} from '@/apis/user'
 import { ElMessage } from 'element-plus';
 const { userInfo } = useUserStore();
 
-const dialogFormVisible = ref(false)
+const dialogFormVisible = ref(false);
 const stuInfoRef = ref(null);
 const formLabelWidth = '140px'
 const joinClass = () => {
@@ -22,7 +22,9 @@ const stuInfo = ref({
 });
 const submit_stu = async () => {
     dialogFormVisible.value = false;
+    console.log("stuInfo : ",stuInfo.value);
     const res = await isJoinAPI(stuInfo.value.person_id, stuInfo.value.course_id);
+
     if (res.data.code === 0) {
         ElMessage("已经加入，不可重复加入");
     }
@@ -67,7 +69,7 @@ const rules = {
         <el-button @click="joinClass">加入班级</el-button>
     </div>
 
-    <el-dialog v-model="dialogFormVisible" title="Shipping address">
+    <el-dialog v-model="dialogFormVisible" title="加入班级">
         <el-form :model="stuInfo" ref="stuInfoRef" :rules="rules">
             <el-form-item label="course_id" :label-width="formLabelWidth" prop="course_id">
                 <el-input v-model="stuInfo.course_id" autocomplete="off" />

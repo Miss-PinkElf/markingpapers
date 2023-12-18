@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUserStore } from '@/stores/userStore';
+import { ElMessage } from 'element-plus';
 const PersonInfo = ref({
   id: '',
   password: ''
@@ -25,7 +26,12 @@ const onSubmit = async () => {
       if (res.data.code === 1) {
         router.replace({ path: '/home' })
       }
-
+      else {
+        ElMessage({
+          message: '用户名或密码错误',
+          type: 'warning',
+        })
+      }
     }
   })
 }
@@ -40,12 +46,12 @@ const onSubmit = async () => {
 
     <el-form-item label="密码" prop="password">
 
-      <el-input v-model="PersonInfo.password"  style="width:200px;" />
+      <el-input v-model="PersonInfo.password" style="width:200px;" />
     </el-form-item>
 
     <el-form-item>
       <el-button type="primary" @click="onSubmit()">登录</el-button>
-      <el-button type="primary" @click="router.replace({path:'/sign'})">注册</el-button>
+      <el-button type="primary" @click="router.replace({ path: '/sign' })">注册</el-button>
     </el-form-item>
   </el-form>
 </template>

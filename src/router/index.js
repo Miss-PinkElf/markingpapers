@@ -17,6 +17,7 @@ import HomeworkListTeacher from '@/views/courseInfoTeacher/components/homeworkLi
 import AddHomework from '@/views/courseInfoTeacher/components/addArticle.vue'
 import MarkingList from '@/views/courseInfoTeacher/components/markingList.vue'
 import MarkingDetail from '@/views/courseInfoTeacher/components/markingDetail.vue'
+import ManageStu from '@/views/courseInfoTeacher/components/manageStu.vue'
 
 
 const router = createRouter({
@@ -71,6 +72,11 @@ const router = createRouter({
             {
               path: '/homeworkListTeacher/:id',
               component:HomeworkListTeacher
+            },
+            {
+
+              path: '/manageStu/:id',
+              component:ManageStu
             },
 
           ]

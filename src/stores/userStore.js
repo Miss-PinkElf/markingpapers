@@ -1,5 +1,5 @@
 import { ref } from "vue";
-import { loginAPI ,getPersonCourseListAPI,getHomeworkListAPI} from '@/apis/user';
+import { loginAPI ,getPersonCourseListJoinedAPI,getHomeworkListAPI,getPersonCourseListTaughtAPI} from '@/apis/user';
 import { defineStore } from "pinia";
 
 // 和用户相关
@@ -11,7 +11,8 @@ export const useUserStore = defineStore('user', () => {
         msg:''
     })
 
-    const courseList = ref([]);
+    const courseListMyself = ref([]);
+    const courseListTaught = ref([]);
     const getUserInfoLogin = async (person) => {
         const res = await loginAPI(person);
         userInfo.value.data = res.data.data;
@@ -19,15 +20,24 @@ export const useUserStore = defineStore('user', () => {
         return res;
     }
 
-    const getUserCourseList = async () => {
+    const getUserCourseListJoined = async () => {
         const id = userInfo.value.data.id;
         console.log("userInfo : ", userInfo.value.data);
-        
         console.log("id : ",id);
-        const res = await getPersonCourseListAPI(id);
-        courseList.value = res.data.data;
+        const res = await getPersonCourseListJoinedAPI(id);
+        courseListMyself.value = res.data.data;
         return res;
     }
+
+    const getUserCourseListTaught = async () => {
+        const id = userInfo.value.data.id;
+        console.log("userInfo : ", userInfo.value.data);
+        console.log("id : ",id);
+        const res = await getPersonCourseListTaughtAPI(id);
+        courseListTaught.value = res.data.data;
+        return res;
+    }
+
     const getPersonHomeworkList = async (course_id) => {
         const res = await getHomeworkListAPI(course_id);
         return res;
@@ -37,8 +47,11 @@ export const useUserStore = defineStore('user', () => {
 
     return {
         userInfo,
+        courseListMyself,
+        courseListTaught,
         getUserInfoLogin,
-        getUserCourseList,
+        getUserCourseListJoined,
+        getUserCourseListTaught,
         getPersonHomeworkList
     }
 
