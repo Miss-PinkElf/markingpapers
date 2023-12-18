@@ -40,7 +40,6 @@ public class TeacherController {
     public Result getHomeworkList(@RequestParam Integer course_id,@RequestParam Integer homework_id)
     {
         System.out.println("course_id : "+course_id+ " home_id : "+homework_id);
-
         // 获取谁报了这门课  然后查 谁写了这门课的什么作业
 
         List<CourseHomeWork> courseHomeWorkList=new ArrayList<>();
@@ -55,12 +54,32 @@ public class TeacherController {
             {
                 courseHomeWork.setHomework_id(homework_id);
 
-
             }
             courseHomeWorkList.add(courseHomeWork);
         }
 
-
         return Result.success(courseHomeWorkList);
     }
+    @PostMapping("/getHomeworkTeaContent")
+    public Result getHomeworkTeaContent(@RequestBody Homework homeworkInfo)
+    {
+        Homework homework=homeworkService.queryHomework(homeworkInfo);
+        return Result.success(homework);
+    }
+
+    @PostMapping("/getHomeworkStuContent")
+    public Result getHomeworkStuContent(@RequestBody CourseHomeWork courseHomeWorkInfo)
+    {
+        CourseHomeWork courseHomeWork=courseHomeworkService.queryMySelfHomework(courseHomeWorkInfo);
+        return  Result.success(courseHomeWork);
+    }
+
+    @PostMapping("/marking")
+    public Result marking(@RequestBody CourseHomeWork scoreInfo)
+    {
+        System.out.println(scoreInfo);
+        courseHomeworkService.updateOne(scoreInfo);
+        return Result.success();
+    }
+
 }

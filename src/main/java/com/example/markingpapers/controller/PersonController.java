@@ -1,10 +1,7 @@
 package com.example.markingpapers.controller;
 
 import com.example.markingpapers.pojo.*;
-import com.example.markingpapers.service.CourseHomeworkService;
-import com.example.markingpapers.service.HomeworkService;
-import com.example.markingpapers.service.PersonCourseService;
-import com.example.markingpapers.service.PersonService;
+import com.example.markingpapers.service.*;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -27,6 +24,9 @@ public class PersonController {
 
     @Resource(name = "courseHomeworkServiceImpl")
     CourseHomeworkService courseHomeworkService;
+
+    @Resource(name = "courseServiceImpl")
+    CourseService courseService;
     @GetMapping("/courseList")
     public Result getCourseList(@RequestParam("id") Integer id)
     {
@@ -78,6 +78,32 @@ public class PersonController {
         System.out.println("-------\n"+homeworkInfo);
         Homework homework=homeworkService.queryHomework(homeworkInfo);
         return  Result.success(homework);
+    }
+    @GetMapping("/queryCourse")
+    public Result queryCourse(@RequestParam Integer course_id)
+    {
+        Course course=courseService.queryCourse(course_id);
+        if(course==null)
+            return Result.error("未找到");
+        else
+            return Result.success(course);
+    }
+
+    @PostMapping("/joinCourse")
+    public Result joinCourse(@RequestBody PersonCourse stuInfo)
+    {
+        personCourseService.joinCourse(stuInfo);
+        return Result.success();
+    }
+
+    @GetMapping("/isJoin")
+    public Result isJoin(@RequestParam String person_id,@RequestParam Integer course_id)
+    {
+        PersonCourse personCourse=personCourseService.isJoin(person_id,course_id);
+        if(personCourse==null)
+            return Result.success();
+        else
+            return Result.error("已经加入");
     }
 
 

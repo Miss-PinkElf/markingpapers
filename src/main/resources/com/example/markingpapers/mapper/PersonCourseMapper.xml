@@ -12,6 +12,10 @@
        <result column="imageSrc" property="imageSrc"/>
        <result column="person_name" property="person_name"/>
    </resultMap>
+    <insert id="insertAll">
+        insert into markingpapers.person_course(course_id, person_id, person_name, course_name, status)
+        VALUES (#{stuInfo.course_id},#{stuInfo.person_id},#{stuInfo.person_name},#{stuInfo.course_name},0)
+    </insert>
 
     <select id="selectByPerson_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
         select *
@@ -25,6 +29,10 @@
     <select id="selectAllByCourse_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
         select *
         from markingpapers.person_course where course_id=#{course_id} and status=0;
+    </select>
+    <select id="selectAllByCourse_idAndPerson_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
+        select *
+        from markingpapers.person_course where person_id=#{person_id} and course_id=#{course_id};
     </select>
 
 

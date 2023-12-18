@@ -13,6 +13,7 @@
         <result column="content" property="content"/>
         <result column="score" property="score"/>
         <result column="create_time" property="create_time"/>
+        <result column="notes" property="notes"/>
     </resultMap>
     <insert id="insertAll" useGeneratedKeys="true" keyProperty="id">
         insert into markingpapers.course_homework(course_id, homework_id, person_id, person_name, content, score,
@@ -31,6 +32,9 @@
             </if>
             <if test="homework.create_time!=null">
                 create_time=now()
+            </if>
+            <if test="homework.notes!=null">
+                notes=#{homework.notes}
             </if>
         </set>
         where person_id=#{homework.person_id}
