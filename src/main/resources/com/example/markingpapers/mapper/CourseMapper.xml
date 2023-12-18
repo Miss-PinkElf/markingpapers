@@ -8,7 +8,12 @@
         <result column="id" property="id"/>
         <result column="course_name" property="course_name"/>
         <result property="person_id" column="person_id"/>
+
     </resultMap>
+    <insert id="insertAll" useGeneratedKeys="true" keyProperty="id">
+
+        insert into markingpapers.courselist(course_name, person_id) VALUES (#{courseInfo.course_name},#{courseInfo.person_id});
+    </insert>
     <select id="selectByCourse_id" resultType="com.example.markingpapers.pojo.Course" resultMap="courseMap">
         select *
         from markingpapers.courselist where id=#{id};

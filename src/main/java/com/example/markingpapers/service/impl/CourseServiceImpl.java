@@ -17,4 +17,9 @@ public class CourseServiceImpl implements CourseService {
     public Course queryCourse(Integer course_id) {
         return courseMapper.selectByCourse_id(course_id);
     }
+
+    @Override
+    public void createCourse(Course course) {
+        courseMapper.insertAll(course);
+    }
 }

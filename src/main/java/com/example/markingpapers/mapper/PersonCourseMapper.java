@@ -9,7 +9,9 @@ import java.util.List;
 @Mapper
 public interface PersonCourseMapper {
 
-  public List<PersonCourse> selectByPerson_id(@Param("id") Integer id);
+  public List<PersonCourse> selectByPerson_id(@Param("id") Integer id);//把自己加入的筛选
+
+  public List<PersonCourse> selectByPerson_idTea(@Param("id") Integer id);
 
   public List<PersonCourse> selectAll();
 

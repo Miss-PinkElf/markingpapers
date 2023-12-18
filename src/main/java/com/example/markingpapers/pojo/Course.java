@@ -11,4 +11,5 @@ public class Course {
     Integer id;
     String course_name;
     String person_id;
+    String person_name;
 }

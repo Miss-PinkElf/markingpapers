@@ -14,12 +14,12 @@
    </resultMap>
     <insert id="insertAll">
         insert into markingpapers.person_course(course_id, person_id, person_name, course_name, status)
-        VALUES (#{stuInfo.course_id},#{stuInfo.person_id},#{stuInfo.person_name},#{stuInfo.course_name},0)
+        VALUES (#{stuInfo.course_id},#{stuInfo.person_id},#{stuInfo.person_name},#{stuInfo.course_name},#{stuInfo.status})
     </insert>
 
     <select id="selectByPerson_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
         select *
-        from markingpapers.person_course where person_id=#{id};
+        from markingpapers.person_course where person_id=#{id} and status=0;
     </select>
     <select id="selectAll" resultType="com.example.markingpapers.pojo.PersonCourse">
         select *
@@ -33,6 +33,10 @@
     <select id="selectAllByCourse_idAndPerson_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
         select *
         from markingpapers.person_course where person_id=#{person_id} and course_id=#{course_id};
+    </select>
+    <select id="selectByPerson_idTea" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
+        select *
+        from markingpapers.person_course where person_id=#{id} and status=1;
     </select>
 
 

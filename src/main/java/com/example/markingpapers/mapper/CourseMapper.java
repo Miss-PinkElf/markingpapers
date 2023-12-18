@@ -10,5 +10,6 @@ public interface CourseMapper {
 
     public Course selectByCourse_id(@Param("id") Integer id);
 
+    public void insertAll(@Param("courseInfo") Course courseInfo);
 
 }

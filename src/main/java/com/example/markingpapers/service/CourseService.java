@@ -8,4 +8,6 @@ public interface CourseService {
 
     public Course queryCourse(Integer course_id);
 
+    public void createCourse(Course course);
+
 }

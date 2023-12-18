@@ -27,7 +27,7 @@ public class PersonController {
 
     @Resource(name = "courseServiceImpl")
     CourseService courseService;
-    @GetMapping("/courseList")
+    @GetMapping("/courseListJoined")
     public Result getCourseList(@RequestParam("id") Integer id)
     {
         System.out.println("id : "+id);
@@ -35,11 +35,22 @@ public class PersonController {
         return Result.success(personCourseList);
     }
 
+    @GetMapping("/courseListTaught")
+    public Result courseListTaught(@RequestParam("id") Integer id)
+    {
+        System.out.println("id : "+id);
+        List<PersonCourse> personCourseList=personCourseService.selectByPerson_idTea(id);
+        return Result.success(personCourseList);
+    }
+
     @PostMapping("/Login")
     public Result Login(@RequestBody Person person)
     {
         Person person1= personService.selectByIdAndPwd(person);
-        return Result.success(person1);
+        if(person1!=null)
+            return Result.success(person1);
+        else
+            return Result.error("用户名或密码错误");
     }
 
     @GetMapping("/homeworkList")
@@ -104,6 +115,18 @@ public class PersonController {
             return Result.success();
         else
             return Result.error("已经加入");
+    }
+
+    @PostMapping("/createCourse")
+    public Result createCourse(@RequestBody Course courseInfo)
+    {
+        courseService.createCourse(courseInfo);
+        System.out.println(courseInfo);
+
+        PersonCourse personCourse=new PersonCourse(courseInfo.getId(),courseInfo.getPerson_id(),courseInfo.getPerson_name(),courseInfo.getCourse_name(),1);
+
+        personCourseService.joinCourse(personCourse);
+        return Result.success();
     }
 
 

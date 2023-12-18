@@ -16,7 +16,7 @@ public class PersonCourseServiceImpl implements PersonCourseService {
     PersonCourseMapper personCourseMapper;
     @Override
     public List<com.example.markingpapers.pojo.PersonCourse> selectByPersonId(Integer id) {
-        return personCourseMapper.selectByPerson_id(id);
+        return personCourseMapper.selectByPerson_id(id);//把自己加入的课程筛选
     }
 
     @Override
@@ -32,5 +32,10 @@ public class PersonCourseServiceImpl implements PersonCourseService {
     @Override
     public PersonCourse isJoin(String person_id, Integer course_id) {
         return personCourseMapper.selectAllByCourse_idAndPerson_id(person_id,course_id);
+    }
+
+    @Override
+    public List<PersonCourse> selectByPerson_idTea(Integer id) {
+        return personCourseMapper.selectByPerson_idTea(id);
     }
 }
