@@ -16,6 +16,9 @@
         insert into markingpapers.person_course(course_id, person_id, person_name, course_name, status)
         VALUES (#{stuInfo.course_id},#{stuInfo.person_id},#{stuInfo.person_name},#{stuInfo.course_name},#{stuInfo.status})
     </insert>
+    <delete id="deleteStu" >
+        delete from markingpapers.person_course where course_id=#{stuInfo.course_id} and person_id=#{stuInfo.person_id};
+    </delete>
 
     <select id="selectByPerson_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
         select *
@@ -37,6 +40,10 @@
     <select id="selectByPerson_idTea" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
         select *
         from markingpapers.person_course where person_id=#{id} and status=1;
+    </select>
+    <select id="selectAllStuTeaByCourse_id" resultType="com.example.markingpapers.pojo.PersonCourse" resultMap="personCourseMap">
+        select *
+        from markingpapers.person_course where course_id=#{course_id} ;
     </select>
 
 

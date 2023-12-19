@@ -1,7 +1,11 @@
 package com.example.markingpapers.service;
 
 import com.example.markingpapers.pojo.Person;
+import org.apache.ibatis.annotations.Param;
 
 public interface PersonService {
     public Person selectByIdAndPwd(Person person);
+
+    public Person selectById( String id);
+    public void insertAll( Person personInfo);
 }

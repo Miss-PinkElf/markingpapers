@@ -8,4 +8,8 @@ import org.apache.ibatis.annotations.Param;
 public interface PersonMapper {
 
     public Person Login(@Param("person") Person person);
+
+    public Person selectById(@Param("id") String id);
+
+    public void insertAll(@Param("personInfo") Person personInfo);
 }

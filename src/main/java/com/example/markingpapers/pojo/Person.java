@@ -21,4 +21,9 @@ public class Person {
     String imgSrc;
     Integer status;
 
+    public Person(String id, String realName, String school) {
+        this.id = id;
+        this.realName = realName;
+        this.school = school;
+    }
 }

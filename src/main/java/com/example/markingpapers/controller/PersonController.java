@@ -2,11 +2,13 @@ package com.example.markingpapers.controller;
 
 import com.example.markingpapers.pojo.*;
 import com.example.markingpapers.service.*;
+import com.example.markingpapers.utils.MailUtils;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Random;
 
 @RestController
 @Slf4j
@@ -28,7 +30,7 @@ public class PersonController {
     @Resource(name = "courseServiceImpl")
     CourseService courseService;
     @GetMapping("/courseListJoined")
-    public Result getCourseList(@RequestParam("id") Integer id)
+    public Result getCourseList(@RequestParam("id") String id)
     {
         System.out.println("id : "+id);
         List<PersonCourse> personCourseList=personCourseService.selectByPersonId(id);
@@ -36,7 +38,7 @@ public class PersonController {
     }
 
     @GetMapping("/courseListTaught")
-    public Result courseListTaught(@RequestParam("id") Integer id)
+    public Result courseListTaught(@RequestParam("id")String id)
     {
         System.out.println("id : "+id);
         List<PersonCourse> personCourseList=personCourseService.selectByPerson_idTea(id);
@@ -128,6 +130,42 @@ public class PersonController {
         personCourseService.joinCourse(personCourse);
         return Result.success();
     }
+
+    @GetMapping("/getCourseName")
+    public Result getCourseName(@RequestParam Integer course_id)
+    {
+        String course_name=courseService.queryCourse(course_id).getCourse_name();
+        return Result.success(course_name);
+    }
+
+    @GetMapping("/queryPerson")
+    public Result queryPerson(@RequestParam String id)
+    {
+        Person person=personService.selectById(id);
+        if(person==null)
+            return Result.success();
+        else
+            return Result.error("用户名重复");
+    }
+
+    @PostMapping("/sign")
+    public Result signPerson(@RequestBody Person personInfo)
+    {
+        
+        System.out.println(personInfo);
+        personService.insertAll(personInfo);
+        return Result.success();
+    }
+
+    @GetMapping("/sendEmailCode")
+    public Result sendEmailCode(@RequestParam(name = "email") String email)
+    {
+        Random random = new Random();
+        int code= 1000 + random.nextInt(9000);
+        MailUtils.sendMail(email,Integer.toString(code),"验证码");
+        return Result.success(code);
+    }
+
 
 
 

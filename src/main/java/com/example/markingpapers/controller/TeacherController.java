@@ -4,12 +4,15 @@ import com.example.markingpapers.pojo.*;
 import com.example.markingpapers.service.CourseHomeworkService;
 import com.example.markingpapers.service.HomeworkService;
 import com.example.markingpapers.service.PersonCourseService;
+import com.example.markingpapers.service.PersonService;
 import com.example.markingpapers.utils.LocalUpLoadUtils;
+import com.example.markingpapers.utils.ReadExcelUtils;
 import jakarta.annotation.Resource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -27,6 +30,9 @@ public class TeacherController {
 
     @Resource(name = "courseHomeworkServiceImpl")
     CourseHomeworkService courseHomeworkService;
+
+    @Resource(name = "personServiceImpl")
+    PersonService personService;
     @PostMapping("/addHomework")
     public Result addHomework(@RequestBody Homework homeworkInfo)
     {
@@ -81,5 +87,58 @@ public class TeacherController {
         courseHomeworkService.updateOne(scoreInfo);
         return Result.success();
     }
+    @PostMapping("/ImportStu")
+    public Result ImportStu(@RequestBody Result stuInfo) throws FileNotFoundException {
+        //code 为course_id data 为文件地址  msg 为课程名
+        System.out.println("--ImportStu--\n"+stuInfo);
+
+        String url = (String) stuInfo.getData();
+        // Split the URL by "/"
+        String[] parts = url.split("/");
+        // The file name is the last part of the URL
+        String fileName = parts[parts.length - 1];
+        System.out.println("File name: " + fileName);
+        String filePath="D:\\BaiduNetdiskDownload\\image\\"+fileName;
+        Integer course_id=stuInfo.getCode();
+        String course_name=stuInfo.getMsg();
+        ReadExcelUtils.importStuFormExcel(course_id,filePath,course_name);
+        return Result.success();
+    }
+
+    @GetMapping("/getStuList")
+    public Result getStuList(@RequestParam Integer course_id)
+    {
+        List<Person> personList=new ArrayList<>();
+       List<PersonCourse> personCourseList=personCourseService.selectAllStuTeaByCourse_id(course_id);
+       for(PersonCourse x:personCourseList)
+       {
+            Person person=personService.selectById(x.getPerson_id());
+            if(person==null)
+                person=new Person(x.getPerson_id(),x.getPerson_name(),"未注册请提醒注册");
+            personList.add(person);
+       }
+       return Result.success(personList);
+    }
+
+    @PostMapping("/deleteStu")
+    public Result deleteStu(@RequestBody PersonCourse stuInfo)
+    {
+        System.out.println(stuInfo);
+        personCourseService.deleteStu(stuInfo);
+        return Result.success();
+    }
+
+    @PostMapping("/deleteStuList")
+    public Result deleteStuList(@RequestBody List<PersonCourse> stuInfoList)
+    {
+        System.out.println(stuInfoList);
+        for(PersonCourse x:stuInfoList)
+        {
+            personCourseService.deleteStu(x);
+        }
+        return Result.success();
+    }
+
+
 
 }

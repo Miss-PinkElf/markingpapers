@@ -9,12 +9,16 @@ import java.util.List;
 
 public interface PersonCourseService {
 
-    public List<PersonCourse> selectByPersonId(Integer id);
+    public List<PersonCourse> selectByPersonId(String id);
 
     public List<PersonCourse> selectAllByCourse_id(Integer course_id);
     public void joinCourse(PersonCourse stuInfo);
 
     public PersonCourse isJoin(String person_id,Integer course_id);
 
-    public List<PersonCourse> selectByPerson_idTea(Integer id);
+    public List<PersonCourse> selectByPerson_idTea(String id);
+
+    public List<PersonCourse> selectAllStuTeaByCourse_id(Integer course_id);
+
+    public void deleteStu(@Param("stuInfo") PersonCourse stuInfo);
 }

@@ -14,7 +14,9 @@ import java.io.IOException;
 public class UploadFileController {
     @PostMapping("/file")
     public Result uploadFile(MultipartFile file) throws IOException {
+
         String dest=LocalUpLoadUtils.Upload(file);
+        System.out.println("upload : "+dest);
         return Result.success("http://localhost:8080/"+dest);
     }
 }

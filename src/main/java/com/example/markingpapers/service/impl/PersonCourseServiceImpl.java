@@ -5,17 +5,18 @@ import com.example.markingpapers.pojo.PersonCourse;
 import com.example.markingpapers.pojo.Result;
 import com.example.markingpapers.service.PersonCourseService;
 import jakarta.annotation.Resource;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+@Component
 @Service
 public class PersonCourseServiceImpl implements PersonCourseService {
 
     @Resource(name = "personCourseMapper")
     PersonCourseMapper personCourseMapper;
     @Override
-    public List<com.example.markingpapers.pojo.PersonCourse> selectByPersonId(Integer id) {
+    public List<com.example.markingpapers.pojo.PersonCourse> selectByPersonId(String id) {
         return personCourseMapper.selectByPerson_id(id);//把自己加入的课程筛选
     }
 
@@ -35,7 +36,17 @@ public class PersonCourseServiceImpl implements PersonCourseService {
     }
 
     @Override
-    public List<PersonCourse> selectByPerson_idTea(Integer id) {
+    public List<PersonCourse> selectByPerson_idTea(String id) {
         return personCourseMapper.selectByPerson_idTea(id);
+    }
+
+    @Override
+    public List<PersonCourse> selectAllStuTeaByCourse_id(Integer course_id) {
+        return personCourseMapper.selectAllStuTeaByCourse_id(course_id);
+    }
+
+    @Override
+    public void deleteStu(PersonCourse stuInfo) {
+        personCourseMapper.deleteStu(stuInfo);
     }
 }

@@ -16,4 +16,16 @@ public class PersonServiceImpl implements PersonService {
     public Person selectByIdAndPwd(Person person) {
         return personMapper.Login(person);
     }
+
+    @Override
+    public Person selectById(String id) {
+        return personMapper.selectById(id);
+    }
+
+    @Override
+    public void insertAll(Person personInfo) {
+     personMapper.insertAll(personInfo);
+    }
+
+
 }

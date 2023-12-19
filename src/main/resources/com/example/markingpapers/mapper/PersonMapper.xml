@@ -9,9 +9,18 @@
        <result column="password" property="password"/>
 
    </resultMap>
+    <insert id="insertAll">
+        insert into markingpapers.person (id, password, realName, school, college, real_class, slogan, name, email, imgSrc, status)
+        values (#{personInfo.id},#{personInfo.password},#{personInfo.realName},#{personInfo.school},#{personInfo.college},#{personInfo.real_class},
+                #{personInfo.slogan},#{personInfo.name},#{personInfo.email},#{personInfo.imgSrc},#{personInfo.status})
+    </insert>
     <select id="Login" resultType="com.example.markingpapers.pojo.Person">
         select *
         from markingpapers.person where id=#{person.id} and password=#{person.password};
+    </select>
+    <select id="selectById" resultType="com.example.markingpapers.pojo.Person" resultMap="personMap">
+        select *
+        from markingpapers.person where id=#{id};
     </select>
 
 

@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class CourseHomeWork {
 
-    Integer id;
+
     Integer homework_id;
     Integer course_id;
     String person_id;

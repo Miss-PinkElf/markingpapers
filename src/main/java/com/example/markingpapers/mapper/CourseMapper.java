@@ -12,4 +12,6 @@ public interface CourseMapper {
 
     public void insertAll(@Param("courseInfo") Course courseInfo);
 
+
+
 }
