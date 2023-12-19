@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Layout from '@/views/Layout/index.vue'
 import Login from '@/views/Login/index.vue'
+import Sign from '@/views/Sign/index.vue'
 import Teacher from '@/views/Teacher/index.vue'
 import Home from '@/views/Home/index.vue'
 import CourseInfo from '@/views/courseInfo/index.vue'
@@ -31,6 +32,10 @@ const router = createRouter({
         {
           path: '/login',
           component:Login
+        },
+        {
+          path: '/sign',
+          component:Sign
         },
         //首页
         {

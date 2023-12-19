@@ -1,5 +1,5 @@
 import { ref } from "vue";
-import { loginAPI ,getPersonCourseListJoinedAPI,getHomeworkListAPI,getPersonCourseListTaughtAPI} from '@/apis/user';
+import { loginAPI ,getPersonCourseListJoinedAPI,getHomeworkListAPI,signPersonAPI,getPersonCourseListTaughtAPI,queryPersonAPI} from '@/apis/user';
 import { defineStore } from "pinia";
 
 // 和用户相关
@@ -43,6 +43,15 @@ export const useUserStore = defineStore('user', () => {
         return res;
     }
 
+    const queryPerson = async (id) => {
+        const res = await queryPersonAPI(id);
+        return res;
+    }
+
+    const signPerson = async (personInfo) => {
+        const res = await signPersonAPI(personInfo);
+        return res;
+    }
 
 
     return {
@@ -52,7 +61,10 @@ export const useUserStore = defineStore('user', () => {
         getUserInfoLogin,
         getUserCourseListJoined,
         getUserCourseListTaught,
-        getPersonHomeworkList
+        getPersonHomeworkList,
+        queryPerson,
+        signPerson
+
     }
 
 

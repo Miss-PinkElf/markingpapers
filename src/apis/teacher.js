@@ -61,3 +61,36 @@ export const markingAPI = (scoreInfo) => {
     data:scoreInfo
   })
 }
+
+export const ImportStuAPI = (stuInfo) => {
+  return httpInstance({
+    url: '/Teacher/ImportStu',
+    method: 'POST',
+    data:stuInfo
+  })
+}
+
+export const getStuListAPI=(course_id) => {
+  return httpInstance({
+    url: '/Teacher/getStuList',
+    params: {
+      course_id
+    }
+  })
+}
+
+export const deleteStuAPI = (stuInfo) => {
+  return httpInstance({
+    url: '/Teacher/deleteStu',
+    method: 'POST',
+    data:stuInfo
+  })
+}
+
+export const deleteStuListAPI = (stuInfoList) => {
+  return httpInstance({
+    url: '/Teacher/deleteStuList',
+    method: 'POST',
+    data:stuInfoList
+  })
+}

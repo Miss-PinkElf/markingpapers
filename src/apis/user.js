@@ -100,3 +100,38 @@ export const createCourseAPI = (courseInfo) => {
         data:courseInfo
     })
 }
+export const getCourseNameAPI = (course_id) => {
+    return httpInstance({
+        url: '/Person/getCourseName',
+        params: {
+            course_id
+        }
+    })
+}
+export const queryPersonAPI = (id) => {
+    return httpInstance({
+        url: '/Person/queryPerson',
+        params: {
+            id
+        }
+    })
+}
+
+export const signPersonAPI = (personInfo) => {
+    return httpInstance({
+        url: '/Person/sign',
+        method: 'POST',
+        data:personInfo
+    })
+}
+
+export const sendEmailCodeAPI = (email) => {
+    return httpInstance({
+        url: '/Person/sendEmailCode',
+       
+        params: {
+            email
+        }
+    })
+}
+
