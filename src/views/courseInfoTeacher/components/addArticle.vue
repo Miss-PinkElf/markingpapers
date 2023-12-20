@@ -57,12 +57,15 @@ const submit = async () => {
   console.log("addHomework homeworkInfo : ", homeworkInfo.value);
   console.log("course_id : ",route.params.id);
   const res = await CreateHomeWorkAPI(homeworkInfo.value);
-
+  
   ElMessage({
     message: '添加成功',
     type:'success'
   })
+  
+  setTimeout(() => {
   window.close();
+}, 500); 
 
   
 }

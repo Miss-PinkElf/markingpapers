@@ -11,4 +11,21 @@ const httpInstance = axios.create(
     
 )
 
+httpInstance.interceptors.response.use(res => res, e => {
+    if (e.response) {
+        console.log("axios 拦截器 e : ", e.response);
+        ElMessage({
+            type: 'warning',
+            message: e.response.data.msg
+        })
+    } else if (e.request) {
+        console.log("请求已发送，但没有收到响应");
+    } else {
+        console.log("请求设置引起的错误");
+    }
+
+    
+    return Promise.reject(e)
+});
+
 export default httpInstance
