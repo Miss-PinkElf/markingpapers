@@ -23,6 +23,9 @@ const marking = (row) => {
             homework_id:row.homework_id
        }
     })
+ /*    const path = `/markingDetail/${row.person_id}/${row.course_id}/${row.homework_id}`;
+    const fullPath = router.resolve({ path }).href;
+    window.open(fullPath, '_blank'); */
 }
 
 onMounted(() => {
@@ -32,7 +35,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <el-table :data="personHomeworkList" style="width: 70%">
+    <el-table :data="personHomeworkList" style="width: 70%  height:500px;">
         <el-table-column prop="person_id" label="person_id" width="180" />
         <el-table-column prop="person_name" label="person_name" width="180" />
         <el-table-column label="score">

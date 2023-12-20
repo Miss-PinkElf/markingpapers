@@ -35,6 +35,10 @@ const deleteStu = async () => {
     stuList.value.splice(index, 1);
   }
   isDelete.value = false;
+  ElMessage({
+    message: '删除成功',
+    type:'success'
+  })
   row_stu.value = {};
 }
 const openDeleteStu = (row) => {
@@ -67,7 +71,10 @@ const deleteStuList = async () => {
   // 遍历stuList，过滤掉需要删除的学生
   stuList.value = stuList.value.filter(stu => !idsToDelete.has(stu.id));
   isDeleteList.value = false;
-
+  ElMessage({
+    message: '删除成功',
+    type:'success'
+  })
 
 }
 onMounted(async () => {
@@ -185,13 +192,9 @@ const handleFileError = () => {
 
           <el-table-column fixed="right" label="Operations" width="120">
             <template #default="scope">
-              <el-button link type="primary" size="small" @click="openDeleteStu(scope.row)">delete</el-button>
-
-
+              <el-button  type="primary" size="small" @click="openDeleteStu(scope.row)" :disabled="scope.row.status===1">delete</el-button>
             </template>
           </el-table-column>
-
-
 
         </el-table>
 

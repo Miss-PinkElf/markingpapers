@@ -22,6 +22,7 @@ onMounted(() => {
 
 <template>
     <div>
+        <span v-if="homeworkList.length===0"> 暂无作业 </span>
         <el-row v-for=" homework in homeworkList" :key="homework.id" :gutter="10">
             <HomeworkItem :courseHomework="homework"></HomeworkItem>
         </el-row>

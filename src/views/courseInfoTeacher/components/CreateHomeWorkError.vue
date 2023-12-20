@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { addHomework } from '@/apis/teacher';
 import homeworkContent from '@/views/courseInfoTeacher/components/addArticle.vue'
 import moment from 'moment';
-
+import { ElMessage } from 'element-plus';
 const homeworkInfo = ref({
   teacher_id:"1",
   title: '',
@@ -28,10 +28,19 @@ const Submit = async () => {
   // 提交作业信息
   try {
     const response = await addHomework(homeworkInfo.value);
-    console.log(response); // 处理响应
+    console.log(response); 
+    ElMessage({
+    message: '添加成功',
+    type:'success'
+  })
+
+ 
+    // 处理响应
   } catch (error) {
     console.error(error); // 处理错误
   }
+ 
+  
 };
 
 const handleUploadChange = (file, fileList) => {
@@ -53,7 +62,7 @@ const handleUploadChange = (file, fileList) => {
       format="YYYY-MM-DDTHH:mm:ss" style="width: 200px;" />
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" @click="Submit">提交</el-button>
+      <el-button type="primary" @click="Submit">提交2</el-button>
       <el-button>取消</el-button>
     </el-form-item>
   </el-form>

@@ -1,11 +1,20 @@
 
 <script  setup>
-import { ref } from 'vue'
+import { ref ,onMounted} from 'vue'
 import { Menu as IconMenu, Message, Setting } from '@element-plus/icons-vue'
 import { useRoute } from 'vue-router';
+import {queryCourseAPI} from '@/apis/user'
 const route = useRoute();
 const id = route.params.id;
-
+const courseInfo = ref({});
+const getCourseInfo = async  () => {
+  const res =await queryCourseAPI(id);
+  console.log("res : ", res.data);
+  courseInfo.value = res.data.data;
+}
+onMounted(async() => {
+  await getCourseInfo();
+})
 const item = {
   date: '2016-05-02',
   name: 'Tom',
@@ -19,10 +28,12 @@ const imageSrc = new URL('../views/Layout/image.jpg', import.meta.url).href;
 <template>
     <el-container class="layout-container-demo" style="height: 700px ">
       <el-aside width="200px" style="margin-left: 0px;">
-        <el-header style="text-align: right; font-size: 12px">
-          <div class="toolbar">
-            <el-avatar :size="50" :src=imageSrc />
-
+        <el-header style="text-align: left; height: 100px;">
+          <div>
+          
+            <span>课程名字 :{{ courseInfo?.course_name }}</span>
+            <br>
+            <span>课程代码 : {{ courseInfo?.id }}</span>
           </div>
         </el-header>
         <el-scrollbar>

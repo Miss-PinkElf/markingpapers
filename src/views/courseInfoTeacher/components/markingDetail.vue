@@ -1,7 +1,9 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { getHomeworkTeaContentAPI, getHomeworkStuContentAPI,markingAPI } from '@/apis/teacher'
+import { ElMessage } from 'element-plus';
+const router = useRouter();
 const route = useRoute();
 const teacherContent = ref({});
 const stuContent = ref({});
@@ -45,6 +47,12 @@ const initDetail = async () => {
 const submit = async () => {
     console.log("scoreInfo", scoreInfo.value);
     const res = await markingAPI(scoreInfo.value);
+    ElMessage({
+        message: '批改成功',
+        type:'success'
+    })
+    router.push({path:`/marking/${course_id}/${homework_id}`})
+
 }
 onMounted(() => {
     console.log("marking-detail params  : ", route.params);

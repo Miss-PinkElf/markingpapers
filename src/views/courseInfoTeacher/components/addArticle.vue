@@ -9,6 +9,7 @@ import {CreateHomeWorkAPI} from '@/apis/teacher'
 import moment from 'moment';
 import { useUserStore } from '@/stores/userStore';
 import { useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus';
 const { userInfo } = useUserStore();
 const route = useRoute();
  
@@ -56,6 +57,12 @@ const submit = async () => {
   console.log("addHomework homeworkInfo : ", homeworkInfo.value);
   console.log("course_id : ",route.params.id);
   const res = await CreateHomeWorkAPI(homeworkInfo.value);
+
+  ElMessage({
+    message: '添加成功',
+    type:'success'
+  })
+  window.close();
 
   
 }

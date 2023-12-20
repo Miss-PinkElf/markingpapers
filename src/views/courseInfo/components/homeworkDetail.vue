@@ -9,6 +9,8 @@ import { Boot } from '@wangeditor/editor'
 import attachmentModule from '@wangeditor/plugin-upload-attachment'
 import { uploadHomeworkAPI ,queryHomework} from '@/apis/user'
 import { useUserStore } from '@/stores/userStore';
+import router from '@/router';
+import { ElMessage } from 'element-plus';
 // props 用来 传入一些必要的信息
 // 我需要知道 谁 写了哪一科 的什么作业 同时我需要知道 作业内容 和我写的是什么 我的得分是什么
 const teacherHomework = ref({});//布置的作业是什么
@@ -158,6 +160,11 @@ const submit = async () => {
    
   }
   const res = await uploadHomeworkAPI(article);
+  router.push({ path: `/courseInfo/${routeParams.course_id}` })
+  ElMessage({
+    message: '提交成功',
+    type:'success'
+  })
   
 }
 
@@ -170,11 +177,23 @@ const submit = async () => {
 <div style="margin-left:20px;" class="article-content" v-html="teacherHomework.content">
   </div>
 
+  <div>
+    <span>得分 : <span v-if=" homeworkDetailMyself.score===null">暂无评分</span> {{ homeworkDetailMyself.score }}</span>
+    <br>
+    <p>
+      评语
+      {{ homeworkDetailMyself.notes }}
+    </p>
+  </div>
+
+
 <div style="border: 1px solid #ccc">
   <Toolbar style="border-bottom: 1px solid #ccc" :editor="editorRef" :defaultConfig="toolbarConfig"  />
   <Editor style="height: 500px; overflow-y: hidden;" v-model="valueHtml" :defaultConfig="editorConfig" 
     @onCreated="handleCreated" />
 </div>
+
+
 </template>
 
 

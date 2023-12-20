@@ -17,8 +17,11 @@ const getHomeworkList = async () => {
 }
 
 const addHomework = () => {
-    console.log("homeworkListTeacher course_id",course_id);
-    router.push({path:`/addHomework/${course_id}`})
+    console.log("homeworkListTeacher course_id", course_id);
+    const path = `/addHomework/${course_id}`
+    const fullPath = router.resolve({ path }).href;
+    window.open(fullPath, '_blank');
+    //router.push({path:`/addHomework/${course_id}`})
 }
 onMounted( async () => {
     await getHomeworkList();

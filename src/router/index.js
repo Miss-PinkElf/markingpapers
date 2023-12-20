@@ -8,7 +8,7 @@ import Home from '@/views/Home/index.vue'
 import CourseInfo from '@/views/courseInfo/index.vue'
 import HomeworkList from '@/views/courseInfo/components/homeworkList.vue'
 import courseList from '@/views/Home/components/courseList.vue'
-import addHomework from '@/views/Teacher/components/CreateHomeWork.vue'
+
 import LookHomework from '@/views/Student/components/LookHomework.vue'
 import Student from '@/views/Student/index.vue'
 import HomeworkDetail from '@/views/courseInfo/components/homeworkDetail.vue'
@@ -79,6 +79,10 @@ const router = createRouter({
               component:HomeworkListTeacher
             },
             {
+              path: '',
+              component:HomeworkListTeacher
+            },
+            {
 
               path: '/manageStu/:id',
               component:ManageStu
@@ -114,11 +118,11 @@ const router = createRouter({
           children: [
             {
               path: '/addHomework',
-              component:addHomework
+             
             },
             {
               path: '',
-              component:addHomework
+              
            } 
           ]
           

@@ -19,11 +19,14 @@ const goHomeworkDetail = () => {
   console.log("person_id", person_id);
   console.log("courseHomework",props.courseHomework?.id);
 
-  router.push({
+ /*  router.push({
     path:`/marking/${props.courseHomework.class_id}/${props.courseHomework.id}`,
    
 
-  });
+  }); */
+    const path = `/marking/${props.courseHomework.class_id}/${props.courseHomework.id}`;
+    const fullPath = router.resolve({ path }).href;
+    window.open(fullPath, '_blank');
   // 状态参数不能用 ？？？？？
   } catch (error) {
     console.error('Error in goHomeworkDetail:', error);
