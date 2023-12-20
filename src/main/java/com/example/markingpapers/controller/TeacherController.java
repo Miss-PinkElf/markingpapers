@@ -115,6 +115,9 @@ public class TeacherController {
             Person person=personService.selectById(x.getPerson_id());
             if(person==null)
                 person=new Person(x.getPerson_id(),x.getPerson_name(),"未注册请提醒注册");
+            if(x.getStatus()==1)
+                person.setStatus(1);
+
             personList.add(person);
        }
        return Result.success(personList);

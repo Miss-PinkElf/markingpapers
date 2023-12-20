@@ -5,7 +5,6 @@
 <mapper namespace="com.example.markingpapers.mapper.CourseHomeworkMapper">
 
     <resultMap id="CourseHomeworkMap" type="com.example.markingpapers.pojo.CourseHomeWork">
-
         <result column="course_id" property="course_id"/>
         <result column="homework_id" property="homework_id"/>
         <result column="person_id" property="person_id"/>
@@ -54,6 +53,13 @@
         select course_id, homework_id, person_id, person_name, score, create_time
         from markingpapers.course_homework where course_id=#{course_id} and homework_id=#{homework_id} and person_id=#{person_id};
 
+    </select>
+    <select id="countNoSubmit" resultType="java.lang.Integer" statementType="CALLABLE">
+        {call CountNotSubmittedStudents(
+                #{courseId, mode=IN, jdbcType=INTEGER},
+                #{homeworkId, mode=IN, jdbcType=INTEGER},
+                #{result, mode=OUT, jdbcType=INTEGER}
+            )}
     </select>
 
 
