@@ -78,6 +78,52 @@ ALTER TABLE homeworklist
 
 
 
+create trigger deleteStu
+    before delete on person_course
+    for each row
+begin
+    delete from course_homework where course_homework.course_id=OLD.course_id and course_homework.person_id=OLD.person_id;
+end;
 
+#存储过程
+DELIMITER //
+
+CREATE PROCEDURE CountNotSubmittedStudents(IN course_id INT, IN homework_id INT, OUT not_submitted_count INT)
+BEGIN
+    -- 已提交作业的学生人数
+    DECLARE submitted_count,stu_sum INT;
+    SELECT COUNT(*) INTO submitted_count
+    FROM markingpapers.course_homework
+    WHERE markingpapers.course_homework.course_id = course_id AND markingpapers.course_homework.homework_id = homework_id;
+    -- 班级总人数
+    SELECT COUNT(*) INTO stu_sum
+    FROM markingpapers.person_course
+    WHERE markingpapers.person_course.course_id = course_id;
+
+
+    -- 计算未交作业的学生人数
+    SET not_submitted_count = stu_sum - submitted_count;
+
+END //
+
+DELIMITER ;
+
+
+DELIMITER //
+
+CREATE PROCEDURE CountSubmittedStudents(IN course_id INT, IN homework_id INT, OUT submit_stu INT)
+BEGIN
+    -- 已提交作业的学生人数
+    DECLARE submitted_count,stu_sum INT;
+    SELECT COUNT(*) INTO submitted_count
+    FROM markingpapers.course_homework
+    WHERE markingpapers.course_homework.course_id = course_id AND markingpapers.course_homework.homework_id = homework_id;
+
+    -- 计算未交作业的学生人数
+    SET submit_stu=submitted_count;
+
+END //
+
+DELIMITER ;
 
 
