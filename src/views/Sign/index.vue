@@ -1,5 +1,5 @@
 <script  setup>
-import { ElButton, ElForm } from 'element-plus';
+import { ElButton, ElForm, ElMessage } from 'element-plus';
 import {  ref } from 'vue'
 import { useUserStore } from '@/stores/userStore'
 import {sendEmailCodeAPI} from '@/apis/user'
@@ -140,6 +140,10 @@ const onSubmit = async () => {
       const { signPerson } = useUserStore();
       await signPerson(PersonInfo.value);
       router.replace({ path: '/login' })
+      ElMessage({
+        message: '注册成功',
+        type:'success'
+      })
     }
 
   })

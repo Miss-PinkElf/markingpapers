@@ -9,7 +9,7 @@ const course_id = route.params.id;
 const homeworkList = ref([]);
 const getHomeworkList = async () => {
     const { getPersonHomeworkList } = useUserStore();
-   
+    console.log("params : ",route.params);
     const res = await getPersonHomeworkList(course_id);
     console.log("res : ",res.data.data);
     homeworkList.value = res.data.data;

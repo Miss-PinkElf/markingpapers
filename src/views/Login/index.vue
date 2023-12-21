@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUserStore } from '@/stores/userStore';
 import { ElMessage } from 'element-plus';
@@ -35,6 +35,10 @@ const onSubmit = async () => {
     }
   })
 }
+onMounted(() => {
+  const { userInfo } = useUserStore();
+  userInfo.data = {};
+})
 
 </script>
 

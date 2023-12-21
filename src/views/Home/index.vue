@@ -36,7 +36,8 @@ const imageSrc = new URL('../views/Layout/image.jpg', import.meta.url).href;
               <el-menu-item-group>
                 <template #title>Group 1</template>
                 <el-menu-item index="1-1"  @click="$router.replace('/courseList')">我的课程</el-menu-item>
-                <el-menu-item index="1-2">Option 2</el-menu-item>
+                <el-menu-item index="1-2"  @click="$router.replace('/userInfo')">我的信息</el-menu-item>
+              
               </el-menu-item-group>
               <el-menu-item-group title="Group 2">
                 <el-menu-item index="1-3">Option 3</el-menu-item>
