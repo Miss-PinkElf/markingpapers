@@ -8,15 +8,30 @@ import com.example.markingpapers.service.PersonService;
 import com.example.markingpapers.utils.LocalUpLoadUtils;
 import com.example.markingpapers.utils.ReadExcelUtils;
 import jakarta.annotation.Resource;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.ParameterMode;
+import jakarta.persistence.StoredProcedureQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.SqlOutParameter;
+import org.springframework.jdbc.core.SqlParameter;
+import org.springframework.jdbc.core.simple.SimpleJdbcCall;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.sql.DataSource;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.sql.CallableStatement;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/Teacher")
@@ -31,8 +46,21 @@ public class TeacherController {
     @Resource(name = "courseHomeworkServiceImpl")
     CourseHomeworkService courseHomeworkService;
 
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    private DataSource dataSource;
+
     @Resource(name = "personServiceImpl")
     PersonService personService;
+
+    private final EntityManager entityManager;
+
+    // 构造函数，注入 EntityManager
+    public TeacherController(EntityManager entityManager) {
+        this.entityManager = entityManager;
+    }
     @PostMapping("/addHomework")
     public Result addHomework(@RequestBody Homework homeworkInfo)
     {
@@ -140,6 +168,24 @@ public class TeacherController {
             personCourseService.deleteStu(x);
         }
         return Result.success();
+    }
+    @GetMapping("/countNotSubmit")
+    public Result countNotSubmit(@RequestParam Integer course_id ,Integer homework_id)
+    {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("CountNotSubmittedStudents");
+        query.registerStoredProcedureParameter("course_id", Integer.class, ParameterMode.IN);
+        query.registerStoredProcedureParameter("homework_id", Integer.class, ParameterMode.IN);
+        query.registerStoredProcedureParameter("not_submitted_count", Integer.class, ParameterMode.OUT);
+
+        query.setParameter("course_id", course_id);
+        query.setParameter("homework_id", homework_id);
+
+        query.execute();
+
+        Integer notSubmittedCount = (Integer) query.getOutputParameterValue("not_submitted_count");
+
+        // 创建并返回 Result 对象
+        return Result.success(notSubmittedCount);
     }
 
 

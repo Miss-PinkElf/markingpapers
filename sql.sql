@@ -127,3 +127,12 @@ END //
 DELIMITER ;
 
 
+
+CREATE VIEW view_person_course_homework AS
+SELECT person_course.person_id,person_course.course_id,content,score,create_time
+FROM person_course
+         LEFT JOIN course_homework
+                   ON person_course.course_id = course_homework.course_id
+                       AND person_course.person_id = course_homework.person_id;
+
+
