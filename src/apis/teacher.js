@@ -94,3 +94,14 @@ export const deleteStuListAPI = (stuInfoList) => {
     data:stuInfoList
   })
 }
+
+export const countNotSubmitAPI = (course_id, homework_id) => {
+  return httpInstance({
+    url: '/Teacher/countNotSubmit',
+    params: {
+      course_id,
+      homework_id
+    }
+  })
+}
+
