@@ -8,9 +8,7 @@ import com.example.markingpapers.service.PersonService;
 import com.example.markingpapers.utils.LocalUpLoadUtils;
 import com.example.markingpapers.utils.ReadExcelUtils;
 import jakarta.annotation.Resource;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.ParameterMode;
-import jakarta.persistence.StoredProcedureQuery;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -55,12 +53,7 @@ public class TeacherController {
     @Resource(name = "personServiceImpl")
     PersonService personService;
 
-    private final EntityManager entityManager;
 
-    // 构造函数，注入 EntityManager
-    public TeacherController(EntityManager entityManager) {
-        this.entityManager = entityManager;
-    }
     @PostMapping("/addHomework")
     public Result addHomework(@RequestBody Homework homeworkInfo)
     {
@@ -169,24 +162,7 @@ public class TeacherController {
         }
         return Result.success();
     }
-    @GetMapping("/countNotSubmit")
-    public Result countNotSubmit(@RequestParam Integer course_id ,Integer homework_id)
-    {
-        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("CountNotSubmittedStudents");
-        query.registerStoredProcedureParameter("course_id", Integer.class, ParameterMode.IN);
-        query.registerStoredProcedureParameter("homework_id", Integer.class, ParameterMode.IN);
-        query.registerStoredProcedureParameter("not_submitted_count", Integer.class, ParameterMode.OUT);
 
-        query.setParameter("course_id", course_id);
-        query.setParameter("homework_id", homework_id);
-
-        query.execute();
-
-        Integer notSubmittedCount = (Integer) query.getOutputParameterValue("not_submitted_count");
-
-        // 创建并返回 Result 对象
-        return Result.success(notSubmittedCount);
-    }
 
 
 
