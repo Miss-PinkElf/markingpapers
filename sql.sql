@@ -56,4 +56,28 @@ create table courseList(
 );
 
 
+DELIMITER //
+
+CREATE TRIGGER validate_email_before_insert
+    BEFORE INSERT ON markingpapers.person
+    FOR EACH ROW
+BEGIN
+    IF NOT (NEW.email REGEXP '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}$') THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Invalid email address';
+    END IF;
+END //
+
+DELIMITER ;
+
+ALTER TABLE person_course
+    ADD CONSTRAINT chk_status CHECK (status IN (0, 1));
+
+ALTER TABLE homeworklist
+    ADD CONSTRAINT chk_time CHECK (begin_time <= end_time);
+
+
+
+
+
+
 
