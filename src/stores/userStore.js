@@ -50,6 +50,7 @@ export const useUserStore = defineStore('user', () => {
 
     const signPerson = async (personInfo) => {
         const res = await signPersonAPI(personInfo);
+        userInfo.value.data = personInfo;
         return res;
     }
 

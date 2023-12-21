@@ -65,7 +65,7 @@ const rules = {
 </script>
 <template>
     <div style="margin-right: 10%;">
-        <label @click="router.push({ path: '/login' })"> 爱莉希雅</label>
+
         <el-button @click="joinClass">加入班级</el-button>
     </div>
 

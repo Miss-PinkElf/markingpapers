@@ -2,7 +2,7 @@
 <script  setup>
 import { ref } from 'vue'
 import { Menu as IconMenu, Message, Setting } from '@element-plus/icons-vue'
-
+import Header from '../Layout/components/Header.vue';
 const item = {
   date: '2016-05-02',
   name: 'Tom',
@@ -22,10 +22,10 @@ const imageSrc = new URL('../views/Layout/image.jpg', import.meta.url).href;
 
       <el-aside width="200px">
         <el-header style="text-align: right; font-size: 12px">
-          <div class="toolbar">
-            <el-avatar :size="50" :src=imageSrc />
-
-          </div>
+          
+           
+            <Header></Header>
+          
         </el-header>
         <el-scrollbar>
           <el-menu :default-openeds="['1', '3']">
