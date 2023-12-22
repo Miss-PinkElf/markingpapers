@@ -1,6 +1,8 @@
 package com.example.markingpapers.config;
 
 
+import com.example.markingpapers.filter.LoginCheckFilter;
+import com.example.markingpapers.interceptor.LoginCheckInterceptor;
 import jakarta.annotation.Resource;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -18,8 +20,8 @@ public class WebConfig implements WebMvcConfigurer {
     。
     跨域
     */
-   // @Resource(name = "loginCheckInterceptor")
-   // LoginCheckInterceptor loginCheckInterceptor;
+   @Resource(name = "loginCheckInterceptor")
+    LoginCheckInterceptor loginCheckInterceptor;
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**") // 允许跨域的路径
@@ -32,15 +34,14 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        //registry.addInterceptor(loginCheckInterceptor).addPathPatterns("/**").excludePathPatterns("/login");//拦截所有资源
+        registry.addInterceptor(loginCheckInterceptor).addPathPatterns("/**").excludePathPatterns("/Login");//拦截所有资源
     }
 
-  /*  @Bean
+  // @Bean
     public FilterRegistrationBean<LoginCheckFilter> loggingFilter() {
         FilterRegistrationBean<LoginCheckFilter> registrationBean = new FilterRegistrationBean<>();
         registrationBean.setFilter(new LoginCheckFilter());
         registrationBean.addUrlPatterns("/*");
-
         return registrationBean;
-    }*/
+    }
 }

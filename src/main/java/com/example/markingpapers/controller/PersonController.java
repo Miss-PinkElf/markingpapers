@@ -2,12 +2,15 @@ package com.example.markingpapers.controller;
 
 import com.example.markingpapers.pojo.*;
 import com.example.markingpapers.service.*;
+import com.example.markingpapers.utils.JwtUtils;
 import com.example.markingpapers.utils.MailUtils;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 @RestController
@@ -30,7 +33,7 @@ public class PersonController {
     @Resource(name = "courseServiceImpl")
     CourseService courseService;
     @GetMapping("/courseListJoined")
-    public Result getCourseList(@RequestParam("id") String id)
+    public Result getCourseList(@RequestParam(required = false) String id)
     {
         System.out.println("id : "+id);
         List<PersonCourse> personCourseList=personCourseService.selectByPersonId(id);
@@ -38,7 +41,7 @@ public class PersonController {
     }
 
     @GetMapping("/courseListTaught")
-    public Result courseListTaught(@RequestParam("id")String id)
+    public Result courseListTaught(@RequestParam(required = false)String id)
     {
         System.out.println("id : "+id);
         List<PersonCourse> personCourseList=personCourseService.selectByPerson_idTea(id);
@@ -50,7 +53,15 @@ public class PersonController {
     {
         Person person1= personService.selectByIdAndPwd(person);
         if(person1!=null)
+        {
+            Map<String,Object> map=new HashMap<>();
+
+            String id=person1.getId();
+            map.put("person_id",id);
+            String token= JwtUtils.generateJwt(map);
+            person1.setToken(token);
             return Result.success(person1);
+        }
         else
             return Result.error("用户名或密码错误");
     }

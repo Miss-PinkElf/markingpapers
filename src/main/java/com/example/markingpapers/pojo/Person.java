@@ -11,6 +11,7 @@ public class Person {
 
     String id;
     String password;
+    String token;
     String realName;
     String school;
     String college;

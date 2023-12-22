@@ -17,14 +17,14 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ExpiredJwtException.class)
     public ResponseEntity<Result> handleExpiredJwtException(ExpiredJwtException ex) {
         log.info("--token过期");
-        return new ResponseEntity<>(Result.error("JWT token expired"), HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>(Result.error("token 过期 重新登录"), HttpStatus.UNAUTHORIZED);
     }
 
     // 处理JWT解析错误
     @ExceptionHandler(JwtException.class)
     public ResponseEntity<Result> handleJwtException(JwtException ex) {
         log.info("-处理JWT解析错误");
-        return new ResponseEntity<>(Result.error("Invalid JWT token"), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(Result.error("token 解析失败 重新登录"), HttpStatus.UNAUTHORIZED);
     }
 
     // 处理其他异常
