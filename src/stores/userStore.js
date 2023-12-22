@@ -53,6 +53,9 @@ export const useUserStore = defineStore('user', () => {
         userInfo.value.data = personInfo;
         return res;
     }
+    const clearUserInfo = () => {
+        userInfo.data = {};
+    }
 
 
     return {
@@ -64,7 +67,8 @@ export const useUserStore = defineStore('user', () => {
         getUserCourseListTaught,
         getPersonHomeworkList,
         queryPerson,
-        signPerson
+        signPerson,
+        clearUserInfo
 
     }
 

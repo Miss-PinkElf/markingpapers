@@ -2,7 +2,7 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import router from "@/router";
-
+import { useUserStore } from '@/stores/userStore';
 const httpInstance = axios.create(
     {
         baseURL: 'http://127.0.0.1:8080',
@@ -11,8 +11,29 @@ const httpInstance = axios.create(
     
 )
 
+httpInstance.interceptors.request.use(config => {
+    const { userInfo } = useUserStore();
+    const token = userInfo?.data?.token;
+    console.log('in http js token : ', token);
+    if (token) {
+        config.headers.token = token;
+        console.log("in http js config",config.headers);
+    }
+    return config;
+}, e => Promise.reject(e))
+
+
+
+
 httpInstance.interceptors.response.use(res => res, e => {
     if (e.response) {
+
+        if (e.response.status === 401)
+        {
+            const userStore = useUserStore();
+            userStore.clearUserInfo();
+            router.push({ path:'/login'})
+        }
         console.log("axios 拦截器 e : ", e.response);
         ElMessage({
             type: 'warning',

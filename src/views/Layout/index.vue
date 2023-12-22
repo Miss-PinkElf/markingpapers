@@ -7,7 +7,7 @@ import router from '@/router';
 <template>
     <div class="common-layout" style="margin-left: 0px;">
       <el-container style="margin-left: 0px;">
-        <el-header style="height: 100px;"> 
+        <el-header style="height: 130px;"> 
           <label @click="router.push({ path: '/login' })"> 爱莉希雅</label>
           <HeaderNew></HeaderNew>
         </el-header>
