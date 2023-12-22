@@ -1,13 +1,15 @@
 <script setup>
 import Header from './components/Header.vue';
+import HeaderNew from './components/HeaderNew.vue';
 import router from '@/router';
 </script>
 
 <template>
     <div class="common-layout" style="margin-left: 0px;">
       <el-container style="margin-left: 0px;">
-        <el-header > 
+        <el-header style="height: 100px;"> 
           <label @click="router.push({ path: '/login' })"> 爱莉希雅</label>
+          <HeaderNew></HeaderNew>
         </el-header>
         <el-main  style="height: 1000px; width: 1300px; margin-left: 0px;">
           <RouterView/>
