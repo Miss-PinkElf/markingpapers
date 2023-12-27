@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useUserStore } from '@/stores/userStore';
 import { useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
+import { computed,watch } from 'vue';
 import { isJoinAPI, joinCourseAPI } from '@/apis/user'
 import { queryCourseAPI } from '@/apis/user'
 const { userInfo } = useUserStore();
@@ -16,15 +17,19 @@ const joinClass = () => {
     dialogFormVisible.value = true
 }
 const stuInfo = ref({
-    person_id: userInfo.data.id,
+    person_id: '',
     course_id: '',
-    person_name: userInfo.data.realName,
+    person_name: '',
     status: 0,
     course_name: ''
 });
 
 const submit_stu = async () => {
-    dialogFormVisible.value = false;
+   dialogFormVisible.value = false;
+  const { userInfo } = useUserStore();
+  stuInfo.value.person_id = userInfo.data.id;
+  stuInfo.value.person_name = userInfo.data.realName;
+
     console.log("stuInfo : ",stuInfo.value);
     const res = await isJoinAPI(stuInfo.value.person_id, stuInfo.value.course_id);
 
@@ -55,6 +60,12 @@ const isObjectEmpty = (Obj) => {
   return Object.keys(Obj).length === 0;
   
 }
+watch(() => userInfo.data.imgSrc, (newVal, oldVal) => {
+  imageSrc.value = newVal;
+  // 这里可以添加其他逻辑
+});
+
+
 onMounted(() => {
   //获取个人信息
   console.log('userInfo', userInfo);
