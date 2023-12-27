@@ -21,6 +21,14 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
     @Override//目标资源运行前 之前 true 放行
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
 
+        //还是用预检
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            System.out.println("op");
+            response.setStatus(HttpServletResponse.SC_OK);//
+            return true;
+        }
+
+
         System.out.println("prehandle -----");
 /*
         Enumeration<String> headerNames = request.getHeaderNames();
