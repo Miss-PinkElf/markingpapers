@@ -14,6 +14,9 @@
         values (#{personInfo.id},#{personInfo.password},#{personInfo.realName},#{personInfo.school},#{personInfo.college},#{personInfo.real_class},
                 #{personInfo.slogan},#{personInfo.name},#{personInfo.email},#{personInfo.imgSrc},#{personInfo.status})
     </insert>
+    <update id="changeFaceImage">
+        update markingpapers.person set imgSrc=#{person.imgSrc} where id=#{person.id}
+    </update>
     <select id="Login" resultType="com.example.markingpapers.pojo.Person">
         select *
         from markingpapers.person where id=#{person.id} and password=#{person.password};

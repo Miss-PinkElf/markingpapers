@@ -8,4 +8,6 @@ public interface PersonService {
 
     public Person selectById( String id);
     public void insertAll( Person personInfo);
+
+    public void changeFaceImage(Person person);
 }

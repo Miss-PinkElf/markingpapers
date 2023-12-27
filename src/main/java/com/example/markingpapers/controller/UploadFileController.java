@@ -17,6 +17,6 @@ public class UploadFileController {
 
         String dest=LocalUpLoadUtils.Upload(file);
         System.out.println("upload : "+dest);
-        return Result.success("http://localhost:8080/"+dest);
+        return Result.success("http://localhost:8080/staticFile/"+dest);
     }
 }

@@ -27,5 +27,10 @@ public class PersonServiceImpl implements PersonService {
      personMapper.insertAll(personInfo);
     }
 
+    @Override
+    public void changeFaceImage(Person person) {
+        personMapper.changeFaceImage(person);
+    }
+
 
 }

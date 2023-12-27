@@ -42,7 +42,7 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
         log.info("请求的url{}",url);
 //        判断url是否包含login
 
-        if(url.contains("Login"))
+        if(url.contains("Login")||url.contains("staticFile"))
         {
             log.info("登录操作 放行");
             return true;

@@ -177,6 +177,14 @@ public class PersonController {
         return Result.success(code);
     }
 
+    @PostMapping("/changeFaceImage")
+    public Result changeFaceImage(@RequestBody Person person)
+    {
+        log.info("changeFaceImage person{}",person);
+        personService.changeFaceImage(person);
+        return Result.success();
+    }
+
 
 
 
