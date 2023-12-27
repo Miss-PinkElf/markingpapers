@@ -60,9 +60,9 @@ const isObjectEmpty = (Obj) => {
   return Object.keys(Obj).length === 0;
   
 }
+//计算属性 子组件变化，更新父组件
 watch(() => userInfo.data.imgSrc, (newVal, oldVal) => {
   imageSrc.value = newVal;
-  // 这里可以添加其他逻辑
 });
 
 
