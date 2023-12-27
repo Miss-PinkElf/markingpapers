@@ -60,6 +60,7 @@
                 #{homeworkId, mode=IN, jdbcType=INTEGER},
                 #{result, mode=OUT, jdbcType=INTEGER}
             )}
+
     </select>
 
 
