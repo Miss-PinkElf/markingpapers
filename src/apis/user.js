@@ -135,3 +135,11 @@ export const sendEmailCodeAPI = (email) => {
     })
 }
 
+export const changeFaceImageAPI = (person) => {
+    return httpInstance({
+        url: '/Person/changeFaceImage',
+        method: 'POST',
+        data:person
+    })
+}
+

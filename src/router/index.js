@@ -22,6 +22,10 @@ import MarkingList from '@/views/courseInfoTeacher/components/markingList.vue'
 import MarkingDetail from '@/views/courseInfoTeacher/components/markingDetail.vue'
 import ManageStu from '@/views/courseInfoTeacher/components/manageStu.vue'
 
+//账号管理
+import User from '@/views/User/index.vue'
+import info from '@/views/User/components/userInfo.vue'
+import FaceImage from '@/views/User/components/faceImage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -55,6 +59,26 @@ const router = createRouter({
             {
               path: '/userInfo',
               component:UserInfo
+            },
+            {
+              path: '/user',
+              component: User,
+              children: [
+
+                {
+                  path: '',
+                  component:info
+                },
+                {
+                  path: '/info',
+                  component:info
+                },
+                {
+                  path: '/faceImage',
+                  component:FaceImage
+                }
+                
+              ]
             },
           ]
         },

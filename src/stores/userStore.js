@@ -56,7 +56,9 @@ export const useUserStore = defineStore('user', () => {
     const clearUserInfo = () => {
         userInfo.data = {};
     }
-
+    const changeFaceImage = (imageSrc) =>{
+        userInfo.value.data.imgSrc = imageSrc;
+    }
 
     return {
         userInfo,
@@ -68,7 +70,8 @@ export const useUserStore = defineStore('user', () => {
         getPersonHomeworkList,
         queryPerson,
         signPerson,
-        clearUserInfo
+        clearUserInfo,
+        changeFaceImage
 
     }
 
