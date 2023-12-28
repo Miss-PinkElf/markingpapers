@@ -2,6 +2,7 @@ package com.example.markingpapers.controller;
 
 import com.example.markingpapers.pojo.*;
 import com.example.markingpapers.service.*;
+import com.example.markingpapers.service.impl.TaskSignInPersonCourseServiceImpl;
 import com.example.markingpapers.utils.JwtUtils;
 import com.example.markingpapers.utils.MailUtils;
 import jakarta.annotation.Resource;
@@ -32,6 +33,9 @@ public class PersonController {
 
     @Resource(name = "courseServiceImpl")
     CourseService courseService;
+
+    @Resource(name = "taskSignInPersonCourseServiceImpl")
+    TaskSignInPersonCourseServiceImpl taskSignInPersonCourseService;
     @GetMapping("/courseListJoined")
     public Result getCourseList(@RequestParam(required = false) String id)
     {
@@ -183,6 +187,13 @@ public class PersonController {
         log.info("changeFaceImage person{}",person);
         personService.changeFaceImage(person);
         return Result.success();
+    }
+
+    @PostMapping("/doSignInStu")
+    public Result doSignInStu (@RequestParam TaskSignInPersonCourse info)
+    {
+        taskSignInPersonCourseService.doSignInStu(info);
+        return  Result.success();
     }
 
 

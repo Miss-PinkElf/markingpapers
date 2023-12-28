@@ -4,5 +4,20 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.markingpapers.mapper.TaskSignInPersonCourseMapper">
 
+    <resultMap id="taskPersonMap" type="com.example.markingpapers.pojo.TaskSignInPersonCourse">
+        <result column="person_id" property="person_id"/>
+        <result column="course_id" property="course_id"/>
+        <result column="taskSign_id" property="taskSign_id"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="create_time"/>
+    </resultMap>
 
+    <insert id="insertOne">
+        insert into markingpapers.tasksigninpersoncourse (person_id, course_id, taskSign_id, status, create_time)
+        VALUES (#{info.person_id},#{info.course_id},#{info.taskSign_id},#{info.status},now());
+    </insert>
+    <select id="selectByIds" resultType="com.example.markingpapers.pojo.TaskSignInPersonCourse" resultMap="taskPersonMap">
+        select *
+        from markingpapers.tasksigninpersoncourse where course_id=#{course_id} and person_id=#{person_id} and #{taskSign_id};
+    </select>
 </mapper>

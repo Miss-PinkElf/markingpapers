@@ -158,6 +158,16 @@ public class TeacherController {
         return  Result.success(taskSignInList);
     }
 
+    @PostMapping("/getStuSignInList")
+    public Result getStuSignInList(@RequestBody TaskSignIn taskSignInInfo)
+    {
+
+
+        return  Result.success();
+    }
+
+
+
 
 
 }
