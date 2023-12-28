@@ -163,6 +163,13 @@ public class TeacherController {
         return Result.success();
     }
 
+    @PostMapping("/addSignIn")
+    public Result addSignIn(@RequestBody TaskSignIn taskSignInInfo)
+    {
+        System.out.println(taskSignInInfo);
+        return  Result.success();
+    }
+
 
 
 

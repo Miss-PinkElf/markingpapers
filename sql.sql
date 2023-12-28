@@ -136,3 +136,22 @@ FROM person_course
                        AND person_course.person_id = course_homework.person_id;
 
 
+ #//签到任务封装
+ create table taskSignList(
+    id INTEGER primary key auto_increment,
+    title varchar(50),
+    course_id integer,
+    begin_time DATETIME,
+    end_time datetime,
+    status integer
+
+ );
+# //哪个人在哪一个课程上签了哪一次到
+create table  TaskSignInPersonCourse(
+    person_id varchar(20),
+    course_id integer,
+    taskSign_id integer,
+    status integer,
+    create_time datetime
+);
+

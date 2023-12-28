@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.markingpapers.mapper.TaskSignInMapper">
+
+    <resultMap id="taskSignInMap" type="com.example.markingpapers.pojo.TaskSignIn">
+        <result column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="course_id" property="course_id"/>
+        <result column="begin_time" property="begin_time"/>
+        <result column="end_time" property="end_time"/>
+        <result property="status" column="status"/>
+    </resultMap>
+    <insert id="insertTaskSignIn" keyProperty="id" useGeneratedKeys="true">
+        insert into markingpapers.tasksigninlist(title, course_id, begin_time, end_time, status) VALUES
+        (#{taskSignIn.title},#{taskSignIn.course_id},#{taskSignIn.begin_time},#{taskSignIn.end_time},1);
+    </insert>
+    <update id="updateTaskStatus">
+        UPDATE markingpapers.tasksigninlist SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <select id="selectExpiredTaskSign" resultType="com.example.markingpapers.pojo.TaskSignIn" resultMap="taskSignInMap">
+        select *
+        from markingpapers.tasksigninlist where now()>end_time and status!=0;
+    </select>
+
+</mapper>
