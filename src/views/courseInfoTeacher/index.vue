@@ -44,12 +44,10 @@ const imageSrc = new URL('../views/Layout/image.jpg', import.meta.url).href;
               </template>
               <el-menu-item-group>
                 <template #title>Group 1</template>
-                <el-menu-item index="1-1"  @click="$router.push({path:`/homeworkListTeacher/${id}`})">作业管理</el-menu-item>
+                <el-menu-item index="1-1" @click="$router.push({path:`/homeworkListTeacher/${id}`})">作业管理</el-menu-item>
                 <el-menu-item index="1-2" @click="$router.push({path:`/manageStu/${id}`})">人员管理</el-menu-item>
+                <el-menu-item index="1-3" @click="$router.push({path:`/task/${id}`})">任务</el-menu-item>
               </el-menu-item-group>
-              
-              
-            
             
             </el-sub-menu>
           </el-menu>

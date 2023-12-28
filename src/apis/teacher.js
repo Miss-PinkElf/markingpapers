@@ -104,4 +104,11 @@ export const countNotSubmitAPI = (course_id, homework_id) => {
     }
   })
 }
+export const addSignInAPI = (taskSignInInfo) => {
+  return httpInstance({
+    url: '/Teacher/addSignIn',
+    method: 'POST',
+    data:taskSignInInfo
+  })
+}
 

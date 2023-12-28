@@ -4,6 +4,11 @@ import { onMounted, ref } from 'vue';
 import { ImportStuAPI, getStuListAPI, deleteStuAPI, deleteStuListAPI } from '@/apis/teacher'
 import { getCourseNameAPI } from '@/apis/user'
 import { useRoute } from 'vue-router';
+import { useUserStore } from '@/stores/userStore';
+const { userInfo } = useUserStore();
+const headers = {
+  token: userInfo.data.token,
+}
 const uploadRef = ref(null);
 const fileList = ref([]);
 const route = useRoute();
@@ -106,6 +111,8 @@ function handleRemove(file, fileList) {
 // 提交上传文件到服务器
 function submitUpload() {
   if (uploadRef.value) {
+    console.log("uploadRef",uploadRef.value);
+    console.log("fileList",fileList);
     uploadRef.value.submit();
     //fileList.value = [];
   }
@@ -160,8 +167,9 @@ const handleFileError = () => {
             <!-- 上传组件 -->
             <el-upload ref="uploadRef" class="upload-demo" action="http://localhost:8080/upload/file"
               :on-success="handleFileSuccess" :before-upload="beforeUpload" :on-error="handleFileError"
+              :headers="headers"
               v-model:file-list="fileList" :limit="1" accept=".xls,.xlsx" :auto-upload="false">
-
+              
               <template #trigger>
                 <el-button type="primary">select file</el-button>
               </template>

@@ -144,7 +144,6 @@ course_id: [
             <el-form-item label="course_id" :label-width="formLabelWidth" prop="course_id">
                 <el-input v-model="stuInfo.course_id" autocomplete="off" />
             </el-form-item>
-
             <el-form-item label="course_name" :label-width="formLabelWidth">
                 <el-input v-model="stuInfo.course_name" autocomplete="off" disabled />
             </el-form-item>

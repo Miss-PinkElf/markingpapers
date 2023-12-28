@@ -26,7 +26,11 @@ import ManageStu from '@/views/courseInfoTeacher/components/manageStu.vue'
 import User from '@/views/User/index.vue'
 import info from '@/views/User/components/userInfo.vue'
 import FaceImage from '@/views/User/components/faceImage.vue'
+import nineVue from '@/views/Home/components/nine.vue'
 
+//发布任务相关
+import TaskManage from '@/views/Task/index.vue'
+import AddSignIn from '@/views/Task/components/taskSignIn.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -60,6 +64,11 @@ const router = createRouter({
               path: '/userInfo',
               component:UserInfo
             },
+            {
+              path: '/nine',
+              component:nineVue
+            },
+
             {
               path: '/user',
               component: User,
@@ -116,6 +125,19 @@ const router = createRouter({
 
               path: '/manageStu/:id',
               component:ManageStu
+            },
+            {
+
+              path: '/task/:id',
+              component: TaskManage,
+              children: [
+                
+                {
+                  path: '/addSignIn/:id',//换course_id会报错不知道为啥
+                  component:AddSignIn
+                }
+              ]
+              
             },
 
           ]
