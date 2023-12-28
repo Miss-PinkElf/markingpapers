@@ -13,8 +13,8 @@
         <result property="status" column="status"/>
     </resultMap>
     <insert id="insertTaskSignIn" keyProperty="id" useGeneratedKeys="true">
-        insert into markingpapers.tasksigninlist(title, course_id, begin_time, end_time, status) VALUES
-        (#{taskSignIn.title},#{taskSignIn.course_id},#{taskSignIn.begin_time},#{taskSignIn.end_time},1);
+        insert into markingpapers.tasksigninlist(title, course_id, begin_time, end_time, status,code) VALUES
+        (#{taskSignIn.title},#{taskSignIn.course_id},#{taskSignIn.begin_time},#{taskSignIn.end_time},#{taskSignIn.status},#{taskSignIn.code});
     </insert>
     <update id="updateTaskStatus">
         UPDATE markingpapers.tasksigninlist SET status = #{status} WHERE id = #{id}
@@ -23,6 +23,10 @@
     <select id="selectExpiredTaskSign" resultType="com.example.markingpapers.pojo.TaskSignIn" resultMap="taskSignInMap">
         select *
         from markingpapers.tasksigninlist where now()>end_time and status!=0;
+    </select>
+    <select id="selectTaskSignInByCourse_id" resultType="com.example.markingpapers.pojo.TaskSignIn" resultMap="taskSignInMap">
+        select *
+        from markingpapers.tasksigninlist where course_id=#{course_id} order by status desc;
     </select>
 
 </mapper>

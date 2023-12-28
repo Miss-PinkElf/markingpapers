@@ -1,31 +1,13 @@
 package com.example.markingpapers.controller;
 
 import com.example.markingpapers.pojo.*;
-import com.example.markingpapers.service.CourseHomeworkService;
-import com.example.markingpapers.service.HomeworkService;
-import com.example.markingpapers.service.PersonCourseService;
-import com.example.markingpapers.service.PersonService;
+import com.example.markingpapers.service.*;
 import com.example.markingpapers.utils.LocalUpLoadUtils;
 import com.example.markingpapers.utils.ReadExcelUtils;
 import jakarta.annotation.Resource;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.SqlOutParameter;
-import org.springframework.jdbc.core.SqlParameter;
-import org.springframework.jdbc.core.simple.SimpleJdbcCall;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import javax.sql.DataSource;
 import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.sql.CallableStatement;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.sql.Types;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -44,15 +26,12 @@ public class TeacherController {
     @Resource(name = "courseHomeworkServiceImpl")
     CourseHomeworkService courseHomeworkService;
 
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
-
-    @Autowired
-    private DataSource dataSource;
 
     @Resource(name = "personServiceImpl")
     PersonService personService;
 
+    @Resource(name = "taskSignInServiceImpl")
+    TaskSignInService taskSignInService;
 
     @PostMapping("/addHomework")
     public Result addHomework(@RequestBody Homework homeworkInfo)
@@ -166,10 +145,18 @@ public class TeacherController {
     @PostMapping("/addSignIn")
     public Result addSignIn(@RequestBody TaskSignIn taskSignInInfo)
     {
+
+        taskSignInService.insertTaskSignIn(taskSignInInfo);
         System.out.println(taskSignInInfo);
         return  Result.success();
     }
 
+    @GetMapping("/getSignInList")
+    public Result getSignInList(@RequestParam Integer course_id)
+    {
+        List<TaskSignIn> taskSignInList=taskSignInService.selectTaskSignInByCourse_id(course_id);
+        return  Result.success(taskSignInList);
+    }
 
 
 

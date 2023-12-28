@@ -14,5 +14,7 @@ public interface TaskSignInMapper {
     void updateTaskStatus(@Param("id") Integer id, @Param("status") Integer status);
 
     void insertTaskSignIn(@Param("taskSignIn") TaskSignIn taskSignIn);
+
+    List<TaskSignIn> selectTaskSignInByCourse_id(@Param("course_id") Integer course_id);
 }
 
