@@ -18,7 +18,8 @@ const formInput = ref({
     code:''
 })
 const doSignIn = () => {
-  
+
+    console.log("signInInfo",props.signInInfo);
     if (props.signInInfo.status === 0) {
         ElMessage({
             message: '签到过期',
@@ -37,11 +38,13 @@ const doSignIn = () => {
 }
 const submit_stu = () => {
     dialogFormVisible.value = false;
-    event.stopPropagation(); // 阻止事件冒泡
+    event.stopPropagation();
+    formInput.value.code = '';// 阻止事件冒泡
 }
 const HandleCancel = () => {
     dialogFormVisible.value = false;
     event.stopPropagation(); // 阻止事件冒泡
+    formInput.value.code = '';
 }
 onMounted(() => {
     console.log("signInInfo : ", props.signInInfo);
@@ -75,10 +78,12 @@ onMounted(() => {
                         <template #footer>
                             <span class="dialog-footer">
                                 <el-button @click="HandleCancel">Cancel</el-button>
-                                <el-button type="primary" @click="submit_stu">
+                                <el-button type="primary" @click="submit_stu" :disabled="props.signInInfo.code!==formInput.code">
                                     点击签到
                                 </el-button>
                             </span>
+                            <br>
+                            <span v-if="props.signInInfo.code!==formInput.code">签到码错误</span>
                         </template>
                     </el-dialog>
         </el-container>

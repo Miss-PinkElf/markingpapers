@@ -45,7 +45,7 @@ const imageSrc = new URL('../views/Layout/image.jpg', import.meta.url).href;
               <el-menu-item-group>
                 <template #title>Group 1</template>
                 <el-menu-item index="1-1"  @click="$router.push({path:`/homeworkList/${id}`})">作业</el-menu-item>
-                <el-menu-item index="1-2">任务</el-menu-item>
+                <el-menu-item index="1-2" @click="$router.push({path:`/taskStuList/${id}`})">任务</el-menu-item>
               </el-menu-item-group>
               
               

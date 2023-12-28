@@ -28,7 +28,7 @@ const submit = async () => {
         message: '添加成功',
         type: 'success'
     })
-    router.replace({ path: `/taskList/${route.params.id}` });
+    router.replace({ path: `/taskTeaList/${route.params.id}` });
 
     /*    setTimeout(() => {
            window.close();

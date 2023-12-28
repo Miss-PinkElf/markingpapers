@@ -28,11 +28,13 @@ import info from '@/views/User/components/userInfo.vue'
 import FaceImage from '@/views/User/components/faceImage.vue'
 import nineVue from '@/views/Home/components/nine.vue'
 
-//发布任务相关
-import TaskManage from '@/views/Task/index.vue'
-import AddSignIn from '@/views/Task/components/taskSignIn.vue'
-import TaskList  from '@/views/Task/components/taskList.vue'
+//Tea发布任务相关
+import TaskManage from '@/views/TaskTeacher/index.vue'
+import AddSignIn from '@/views/TaskTeacher/components/taskSignIn.vue'
+import TaskTeaList  from '@/views/TaskTeacher/components/taskList.vue'
 
+//stu
+import TaskStuList from '@/views/Task/components/taskList.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -107,6 +109,11 @@ const router = createRouter({
               path: '/homeworkList/:id',
               component:HomeworkList
             },
+            {
+              path: '/taskStuList/:id',
+              component:TaskStuList
+            }
+            
             
           ]
         },
@@ -130,7 +137,7 @@ const router = createRouter({
             },
             {
 
-              path: '/task/:id',
+              path: '/taskTea/:id',
               component: TaskManage,
               children: [
                 
@@ -139,8 +146,8 @@ const router = createRouter({
                   component:AddSignIn
                 },
                 {
-                  path: '/taskList/:id',
-                  component:TaskList
+                  path: '/taskTeaList/:id',
+                  component:TaskTeaList
                 }
               ]
               
