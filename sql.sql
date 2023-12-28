@@ -143,6 +143,7 @@ FROM person_course
     course_id integer,
     begin_time DATETIME,
     end_time datetime,
+    code varchar(20),
     status integer
 
  );
