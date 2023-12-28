@@ -15,7 +15,7 @@ const handleSelect = (key: string, keyPath: string[]) => {
         <el-container>
             <el-header>
                 <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
-                    <el-menu-item index="1">任务列表</el-menu-item>
+                    <el-menu-item index="1" @click="$router.push({path:`/taskList/${course_id}`})">任务列表</el-menu-item>
                     <el-sub-menu index="2">
                         <template #title>添加</template>
                         <el-menu-item index="2-1" @click="$router.push({path:`/addSignIn/${course_id}`})">签到</el-menu-item>

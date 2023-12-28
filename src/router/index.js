@@ -31,6 +31,8 @@ import nineVue from '@/views/Home/components/nine.vue'
 //发布任务相关
 import TaskManage from '@/views/Task/index.vue'
 import AddSignIn from '@/views/Task/components/taskSignIn.vue'
+import TaskList  from '@/views/Task/components/taskList.vue'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -135,6 +137,10 @@ const router = createRouter({
                 {
                   path: '/addSignIn/:id',//换course_id会报错不知道为啥
                   component:AddSignIn
+                },
+                {
+                  path: '/taskList/:id',
+                  component:TaskList
                 }
               ]
               

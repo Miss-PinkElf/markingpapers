@@ -112,3 +112,13 @@ export const addSignInAPI = (taskSignInInfo) => {
   })
 }
 
+
+export const getSignInListAPI=(course_id) => {
+  return httpInstance({
+    url: '/Teacher/getSignInList',
+    params: {
+      course_id
+    }
+  })
+}
+
