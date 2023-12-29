@@ -212,6 +212,14 @@ public class PersonController {
         return Result.success();
     }
 
+    @PostMapping("/updateUserPwd")
+    public  Result updateUserPwd(@RequestBody Person inputInfo)
+    {
+        System.out.println(inputInfo);
+        personService.updateUserPwd(inputInfo);
+        return Result.success();
+    }
+
 
 
 

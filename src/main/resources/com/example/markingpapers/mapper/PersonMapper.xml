@@ -20,6 +20,9 @@
     <update id="updateUserInfo">
         update markingpapers.person set name=#{person.name} ,realName=#{person.realName},slogan=#{person.slogan} where id=#{person.id};
     </update>
+    <update id="updateUserPwd">
+        update  markingpapers.person set password=#{person.password} where id=#{person.id};
+    </update>
     <select id="Login" resultType="com.example.markingpapers.pojo.Person">
         select *
         from markingpapers.person where id=#{person.id} and password=#{person.password};

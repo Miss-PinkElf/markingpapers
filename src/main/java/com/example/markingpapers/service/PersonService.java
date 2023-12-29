@@ -12,4 +12,6 @@ public interface PersonService {
     public void changeFaceImage(Person person);
 
     public void updateUserInfo( Person person);
+
+    public void updateUserPwd(Person person);
 }

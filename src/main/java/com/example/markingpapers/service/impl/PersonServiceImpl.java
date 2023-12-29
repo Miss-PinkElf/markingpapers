@@ -37,5 +37,10 @@ public class PersonServiceImpl implements PersonService {
         personMapper.updateUserInfo(person);
     }
 
+    @Override
+    public void updateUserPwd(Person person) {
+        personMapper.updateUserPwd(person);
+    }
+
 
 }

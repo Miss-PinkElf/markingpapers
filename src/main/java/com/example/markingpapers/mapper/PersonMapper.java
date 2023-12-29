@@ -16,4 +16,6 @@ public interface PersonMapper {
     public  void  changeFaceImage(@Param("person") Person person);
 
     public void updateUserInfo(@Param("person") Person person);
+
+    public void updateUserPwd(@Param("person") Person person);
 }
