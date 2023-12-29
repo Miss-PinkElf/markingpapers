@@ -190,11 +190,30 @@ public class PersonController {
     }
 
     @PostMapping("/doSignInStu")
-    public Result doSignInStu (@RequestParam TaskSignInPersonCourse info)
+    public Result doSignInStu (@RequestBody TaskSignInPersonCourse info)
     {
+        System.out.println(info);
         taskSignInPersonCourseService.doSignInStu(info);
         return  Result.success();
     }
+
+    @PostMapping("/isDoSignInStu")
+    public Result isDoSignInStu (@RequestBody TaskSignInPersonCourse info)
+    {//是否签到了
+        System.out.println(info);
+        if(taskSignInPersonCourseService.selectByIds(info.getPerson_id(),info.getCourse_id(),info.getTaskSign_id())==null)
+            return Result.error("未签到");
+        return  Result.success();
+    }
+    @PostMapping("/updateUserInfo")
+    public  Result updateUserInfo(@RequestBody Person info)
+    {
+        personService.updateUserInfo(info);
+        return Result.success();
+    }
+
+
+
 
 
 

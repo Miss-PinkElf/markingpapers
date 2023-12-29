@@ -17,6 +17,9 @@
     <update id="changeFaceImage">
         update markingpapers.person set imgSrc=#{person.imgSrc} where id=#{person.id}
     </update>
+    <update id="updateUserInfo">
+        update markingpapers.person set name=#{person.name} ,realName=#{person.realName},slogan=#{person.slogan} where id=#{person.id};
+    </update>
     <select id="Login" resultType="com.example.markingpapers.pojo.Person">
         select *
         from markingpapers.person where id=#{person.id} and password=#{person.password};

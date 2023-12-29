@@ -14,6 +14,7 @@ class MarkingpapersApplicationTests {
     void contextLoads() {
 
         personCourseMapper.selectAll();
+
     }
 
 }

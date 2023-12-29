@@ -10,4 +10,6 @@ public interface PersonService {
     public void insertAll( Person personInfo);
 
     public void changeFaceImage(Person person);
+
+    public void updateUserInfo( Person person);
 }

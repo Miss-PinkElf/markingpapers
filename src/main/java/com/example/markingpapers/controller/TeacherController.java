@@ -33,6 +33,9 @@ public class TeacherController {
     @Resource(name = "taskSignInServiceImpl")
     TaskSignInService taskSignInService;
 
+    @Resource(name = "taskSignInPersonCourseServiceImpl")
+    TaskSignInPersonCourseService taskSignInPersonCourseService;
+
     @PostMapping("/addHomework")
     public Result addHomework(@RequestBody Homework homeworkInfo)
     {
@@ -148,7 +151,7 @@ public class TeacherController {
 
         taskSignInService.insertTaskSignIn(taskSignInInfo);
         System.out.println(taskSignInInfo);
-        return  Result.success();
+        return  Result.success(taskSignInInfo);
     }
 
     @GetMapping("/getSignInList")
@@ -162,9 +165,48 @@ public class TeacherController {
     public Result getStuSignInList(@RequestBody TaskSignIn taskSignInInfo)
     {
 
+        Integer course_id=taskSignInInfo.getCourse_id();
+        Integer taskSign_id=taskSignInInfo.getId();
+        List<PersonCourse> personCourseList=personCourseService.selectAllByCourse_id(course_id);
+        for(int i=0;i<=personCourseList.size()-1;i++)
+        {
+            String person_id=personCourseList.get(i).getPerson_id();
+            if(taskSignInPersonCourseService.selectByIds(person_id,course_id,taskSign_id)!=null)
+                personCourseList.get(i).setStatus(1);
 
-        return  Result.success();
+        }//先选择所有 报这个给课的学生，再在签到表中查，存在 为1 不存在为 0
+        return  Result.success(personCourseList);
     }
+
+    @PostMapping("/getStuHasSignInList")
+    public Result getStuHasSignInList(@RequestBody TaskSignIn taskSignInInfo)
+    {
+        //已经签到的
+        Integer course_id=taskSignInInfo.getCourse_id();
+        Integer taskSign_id=taskSignInInfo.getId();
+        List<TaskSignInPersonCourse> taskSignInPersonCourses=taskSignInPersonCourseService.selectHasDoSignInStu(course_id,taskSign_id);
+        return  Result.success(taskSignInPersonCourses);
+    }
+
+    @PostMapping("/getStuNoSignInList")
+    public Result getStuNoSignInList(@RequestBody TaskSignIn taskSignInInfo)
+    {
+        //没有签到的
+        Integer course_id=taskSignInInfo.getCourse_id();
+        Integer taskSign_id=taskSignInInfo.getId();
+        List<PersonCourse> personCourseList=personCourseService.selectAllByCourse_id(course_id);
+        List<PersonCourse> personCourseList1=new ArrayList<>();
+        for(int i=0;i<=personCourseList.size()-1;i++)
+        {
+            String person_id=personCourseList.get(i).getPerson_id();
+            if(taskSignInPersonCourseService.selectByIds(person_id,course_id,taskSign_id)==null)
+                personCourseList1.add(personCourseList.get(i));
+
+        }//先选择所有 报这个给课的学生，再在签到表中查，存在 为1 不存在为 0
+
+        return Result.success(personCourseList1);
+    }
+
 
 
 

@@ -137,7 +137,7 @@ FROM person_course
 
 
  #//签到任务封装
- create table taskSignList(
+ create table taskSignInList(
     id INTEGER primary key auto_increment,
     title varchar(50),
     course_id integer,

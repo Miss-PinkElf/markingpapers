@@ -6,6 +6,8 @@ import com.example.markingpapers.service.TaskSignInPersonCourseService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class TaskSignInPersonCourseServiceImpl implements TaskSignInPersonCourseService {
     @Resource(name = "taskSignInPersonCourseMapper")
@@ -20,5 +22,10 @@ public class TaskSignInPersonCourseServiceImpl implements TaskSignInPersonCourse
     @Override
     public TaskSignInPersonCourse selectByIds(String person_id, Integer course_id, Integer taskSign_id) {
         return taskSignInPersonCourseMapper.selectByIds(person_id,course_id,taskSign_id);
+    }
+
+    @Override
+    public List<TaskSignInPersonCourse> selectHasDoSignInStu(Integer course_id, Integer taskSign_id) {
+        return  taskSignInPersonCourseMapper.selectHasDoSignInStu(course_id,taskSign_id);
     }
 }
