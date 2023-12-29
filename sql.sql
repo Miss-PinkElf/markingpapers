@@ -150,6 +150,7 @@ FROM person_course
 # //哪个人在哪一个课程上签了哪一次到
 create table  TaskSignInPersonCourse(
     person_id varchar(20),
+    person_name varchar(20),
     course_id integer,
     taskSign_id integer,
     status integer,
