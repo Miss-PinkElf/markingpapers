@@ -127,8 +127,9 @@ course_id: [
         <template #title></template>
         <el-menu-item index="2-1" @click="$router.push({path:'/user'})">个人信息管理</el-menu-item>
         <el-menu-item index="2-2" @click="joinClass">加入班级</el-menu-item>
-        <el-menu-item index="2-3" @click="LoginOut">退出账号</el-menu-item>
         <el-menu-item index="2-3" @click="$router.push({path:'/home'})">主页</el-menu-item>
+        <el-menu-item index="2-3" @click="LoginOut">退出账号</el-menu-item>
+        
       </el-sub-menu>
 
     </el-menu-item>

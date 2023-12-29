@@ -2,6 +2,7 @@
 import { useUserStore } from '@/stores/userStore';
 import { onMounted, ref } from 'vue'
 import {updateUserInfoAPI} from '@/apis/user'
+import { ElMessage } from 'element-plus';
 const info = ref({
 
 });
@@ -16,7 +17,11 @@ const onSubmit = async () => {
   const { userInfo } = useUserStore();
   userInfo.data = info.value;
   //应该更新一下store中的info
- await updateUserInfoAPI(info.value);
+  await updateUserInfoAPI(info.value);
+  ElMessage({
+    message: '修改成功',
+    type: 'success',
+  })
 }
 </script>
 

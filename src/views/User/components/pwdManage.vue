@@ -2,6 +2,9 @@
 import { useUserStore } from '@/stores/userStore';
 import { onMounted, ref } from 'vue'
 import {sendEmailCodeAPI,updateUserPwdAPI} from '@/apis/user'
+import { ElMessage } from 'element-plus';
+import { useRouter } from 'vue-router';
+const router = useRouter();
 const info = ref({});
 const { userInfo } = useUserStore();
 const code = ref('');
@@ -97,6 +100,11 @@ const onSubmit = async () => {
       const { userInfo } = useUserStore();
       inputInfo.value.id = userInfo.data.id;
       await updateUserPwdAPI(inputInfo.value);
+      ElMessage({
+        message: '修改成功',
+        type:'success'
+      })
+      router.push({ path: '/user' });
     }
   })
 }
