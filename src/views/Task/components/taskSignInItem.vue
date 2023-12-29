@@ -3,6 +3,7 @@ import { useUserStore } from '@/stores/userStore';
 import { ElMessage } from 'element-plus';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import {doSignInStuAPI,isDoSignInStu} from  '@/apis/user'
 const formLabelWidth = '140px'
 const props = defineProps({
     signInInfo: {
@@ -12,14 +13,35 @@ const props = defineProps({
 })
 // 我需要知道 哪个人 哪一个课程 哪一个签到
 // person_id course_id homework_id
+
+
 const router = useRouter();
 const dialogFormVisible = ref(false);
 const formInput = ref({
     code:''
 })
-const doSignIn = () => {
+const doSignIn = async () => {
 
-    console.log("signInInfo",props.signInInfo);
+    console.log("signInInfo", props.signInInfo);
+
+    const { userInfo } = useUserStore();
+    console.log("userInfo  : ", userInfo.data);
+    const info = {
+        person_id: userInfo.data.id,
+        person_name: userInfo.data.realName,
+        course_id:props.signInInfo.course_id,
+        taskSign_id: props.signInInfo.id,
+        status: 1,
+    }
+    const res = await isDoSignInStu(info);
+    if (res.data.code === 1) {
+        ElMessage({
+            message: '已经签到',
+            type: 'success'
+        })
+        res.data = {};
+        return;
+    }
     if (props.signInInfo.status === 0) {
         ElMessage({
             message: '签到过期',
@@ -28,15 +50,33 @@ const doSignIn = () => {
     
         return;
     }
+
+   
+
     if (!dialogFormVisible.value)
         dialogFormVisible.value = true;
     
-    const { userInfo } = useUserStore();
-    const person_id = userInfo.data.id;
-    console.log("person_id", person_id);
+    
 
 }
-const submit_stu = () => {
+const submit_stu = async () => {
+
+    const { userInfo } = useUserStore();
+    console.log("userInfo  : ", userInfo.data);
+    const info = {
+        person_id: userInfo.data.id,
+        person_name: userInfo.data.realName,
+        course_id:props.signInInfo.course_id,
+        taskSign_id: props.signInInfo.id,
+        status: 1,
+    }
+ 
+    const res = doSignInStuAPI(info);
+    ElMessage({
+        message: '签到成功',
+        type:'success'
+    })
+    
     dialogFormVisible.value = false;
     event.stopPropagation();
     formInput.value.code = '';// 阻止事件冒泡

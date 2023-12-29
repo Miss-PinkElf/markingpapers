@@ -31,7 +31,9 @@ import nineVue from '@/views/Home/components/nine.vue'
 //Tea发布任务相关
 import TaskManage from '@/views/TaskTeacher/index.vue'
 import AddSignIn from '@/views/TaskTeacher/components/taskSignIn.vue'
-import TaskTeaList  from '@/views/TaskTeacher/components/taskList.vue'
+import TaskTeaList from '@/views/TaskTeacher/components/taskList.vue'
+import TaskTeaListDetail from '@/views/TaskTeacher/components/taskSignInItemDetail.vue'
+
 
 //stu
 import TaskStuList from '@/views/Task/components/taskList.vue'
@@ -55,6 +57,7 @@ const router = createRouter({
         {
           path: '/home',
           component: Home,
+          redirect:'/courseList',
           children: [
             {
               path: '/',
@@ -139,7 +142,9 @@ const router = createRouter({
 
               path: '/taskTea/:id',
               component: TaskManage,
+            
               children: [
+              
                 
                 {
                   path: '/addSignIn/:id',//换course_id会报错不知道为啥
@@ -148,6 +153,10 @@ const router = createRouter({
                 {
                   path: '/taskTeaList/:id',
                   component:TaskTeaList
+                },
+                {
+                  path: '/taskTeaListDetail/:id/:task_id/:code',
+                  component:TaskTeaListDetail
                 }
               ]
               

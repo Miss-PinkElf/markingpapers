@@ -122,3 +122,20 @@ export const getSignInListAPI=(course_id) => {
   })
 }
 
+
+export const getStuHasSignInListAPI = (taskSignInInfo) => {
+  return httpInstance({
+    url: '/Teacher/getStuHasSignInList',
+    method: 'POST',
+    data:taskSignInInfo
+  })
+}
+
+export const getStuNoSignInListAPI = (taskSignInInfo) => {
+  return httpInstance({
+    url: '/Teacher/getStuNoSignInList',
+    method: 'POST',
+    data:taskSignInInfo
+  })
+}
+

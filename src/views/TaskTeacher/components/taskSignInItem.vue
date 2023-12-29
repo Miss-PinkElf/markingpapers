@@ -13,39 +13,12 @@ const props = defineProps({
 // 我需要知道 哪个人 哪一个课程 哪一个签到
 // person_id course_id homework_id
 const router = useRouter();
-const dialogFormVisible = ref(false);
-const formInput = ref({
-    code:''
-})
-const doSignIn = () => {
+const SignInDetail = () => {
 
-    console.log("signInInfo",props.signInInfo);
-    if (props.signInInfo.status === 0) {
-        ElMessage({
-            message: '签到过期',
-            type: 'warning'
-        })
-    
-        return;
-    }
-    if (!dialogFormVisible.value)
-        dialogFormVisible.value = true;
-    
-    const { userInfo } = useUserStore();
-    const person_id = userInfo.data.id;
-    console.log("person_id", person_id);
+    router.push({ path: `/taskTeaListDetail/${props.signInInfo.course_id}/${props.signInInfo.id}/${props.signInInfo.code}` });
 
 }
-const submit_stu = () => {
-    dialogFormVisible.value = false;
-    event.stopPropagation();
-    formInput.value.code = '';// 阻止事件冒泡
-}
-const HandleCancel = () => {
-    dialogFormVisible.value = false;
-    event.stopPropagation(); // 阻止事件冒泡
-    formInput.value.code = '';
-}
+
 onMounted(() => {
     console.log("signInInfo : ", props.signInInfo);
 })
@@ -53,7 +26,7 @@ onMounted(() => {
 
 
 <template>
-    <div class="clickable-container" @click="doSignIn">
+    <div class="clickable-container" @click="SignInDetail">
         <el-container>
             <el-aside v-if="props.signInInfo.status !== 0"
                 style="height: 60px; width: 60px; margin-left: 15px; margin-top: 15px;">
@@ -69,23 +42,7 @@ onMounted(() => {
                    
                 </el-main>
             </el-container>
-            <el-dialog v-model="dialogFormVisible" title="签到">
-                        <el-form :model="formInput"  >
-                            <el-form-item v-if="props.signInInfo.status===2" label="签到码" :label-width="formLabelWidth">
-                                <el-input v-model="formInput.code" autocomplete="off" />
-                            </el-form-item>
-                        </el-form>
-                        <template #footer>
-                            <span class="dialog-footer">
-                                <el-button @click="HandleCancel">Cancel</el-button>
-                                <el-button type="primary" @click="submit_stu" :disabled="props.signInInfo.code!==formInput.code">
-                                    点击签到
-                                </el-button>
-                            </span>
-                            <br>
-                            <span v-if="props.signInInfo.code!==formInput.code">签到码错误</span>
-                        </template>
-                    </el-dialog>
+            
         </el-container>
     </div>
 </template>

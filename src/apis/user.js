@@ -143,3 +143,27 @@ export const changeFaceImageAPI = (person) => {
     })
 }
 
+export const doSignInStuAPI = (info) => {
+    return httpInstance({
+        url: '/Person/doSignInStu',
+        method: 'POST',
+        data:info
+    })
+}
+
+export const isDoSignInStu = (info) => {
+    return httpInstance({
+        url: '/Person/isDoSignInStu',
+        method: 'POST',
+        data:info
+    })
+}
+
+export const updateUserInfoAPI = (info) => {
+    return httpInstance({
+        url: '/Person/updateUserInfo',
+        method: 'POST',
+        data:info
+    })
+}
+

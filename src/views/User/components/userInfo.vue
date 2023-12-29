@@ -1,14 +1,19 @@
 <script  setup>
 import { useUserStore } from '@/stores/userStore';
-import { onMounted,ref } from 'vue'
-const info = ref({});
+import { onMounted, ref } from 'vue'
+import {updateUserInfoAPI} from '@/apis/user'
+const info = ref({
+
+});
 
 onMounted(() => {
   const { userInfo } = useUserStore();
   info.value = userInfo.data;
 })
-const onSubmit = () => {
-  
+const onSubmit = async () => {
+
+  console.log("personInfo",info.value);
+ await updateUserInfoAPI(info.value);
 }
 </script>
 

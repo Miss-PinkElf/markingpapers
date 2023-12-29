@@ -62,6 +62,9 @@ const rules = {
 
     }
   ],
+  realName: [
+  { required:true, message: '真实姓名不为空', trigger: 'blur' },
+  ],
   email: [
     { required:true, message: '邮箱不为空', trigger: 'blur' },
     {

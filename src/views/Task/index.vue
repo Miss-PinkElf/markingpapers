@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
-import router from '@/router';
+
 import { useRoute } from 'vue-router';
 const route = useRoute();
 const course_id = route.params.id;

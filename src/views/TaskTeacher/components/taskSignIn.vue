@@ -1,12 +1,13 @@
 <script setup>
 import { ElMessage } from 'element-plus';
 import { ref } from 'vue'
-import { useRoute,useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
+import moment from 'moment';
 import { addSignInAPI } from '@/apis/teacher'
+
 const route = useRoute();
 const router = useRouter();
 const taskSignInInfo = ref({
-
     title: '',
     begin_time: '',
     end_time: '',
@@ -15,34 +16,35 @@ const taskSignInInfo = ref({
     status: 1
 });
 const range_time = ref([]);
-const submit = async () => {
-    taskSignInInfo.value.begin_time = (range_time.value[0]);
-    taskSignInInfo.value.end_time = (range_time.value[1]);
+const isCode = ref(true);
+
+const handleChange = () => {
+    console.log(isCode.value);
     if (isCode.value)
         taskSignInInfo.value.status = 2;
+    else
+        taskSignInInfo.value.code = '';
+}
+
+const submit = async () => {
+    taskSignInInfo.value.begin_time = moment(range_time.value[0]).format('YYYY-MM-DDTHH:mm:ss');
+    taskSignInInfo.value.end_time = moment(range_time.value[1]).format('YYYY-MM-DDTHH:mm:ss');
 
     console.log("taskSignIn", taskSignInInfo.value);
+    if (isCode)
+        taskSignInInfo.value.status = 2;
     const res = await addSignInAPI(taskSignInInfo.value);
     console.log("res : ", res.data);
     ElMessage({
         message: '添加成功',
         type: 'success'
-    })
-    router.replace({ path: `/taskList/${route.params.id}` });
+    });
 
-    /*    setTimeout(() => {
-           window.close();
-       }, 500); */
+    router.replace({ path: `/taskTeaList/${route.params.id}` });
 
-}
-
-const isCode = ref(true);
-const handleChange = () => {
-    console.log(isCode.value);
-    if (isCode.value)
-        taskSignInInfo.value.status = 2;
-    if (!isCode.value)
-        taskSignInInfo.value.code = '';
+    /* setTimeout(() => {
+       window.close();
+    }, 500); */
 }
 </script>
 
