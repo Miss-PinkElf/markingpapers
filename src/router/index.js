@@ -39,6 +39,10 @@ import TaskTeaListDetail from '@/views/TaskTeacher/components/taskSignInItemDeta
 
 //stu
 import TaskStuList from '@/views/Task/components/taskList.vue'
+
+//chapter
+import chapterDemoVue from '@/views/Home/components/chapterDemo.vue'
+import chapterTreeDemoVue from '@/views/Home/components/chapterTreeDemo.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -76,6 +80,14 @@ const router = createRouter({
             {
               path: '/nine',
               component:nineVue
+            },
+            {
+              path: '/chapter',
+              component:chapterDemoVue
+            },
+            {
+              path: '/chapterTree',
+              component:chapterTreeDemoVue
             },
 
             {
