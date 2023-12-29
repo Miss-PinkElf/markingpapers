@@ -167,3 +167,11 @@ export const updateUserInfoAPI = (info) => {
     })
 }
 
+export const updateUserPwdAPI = (inputInfo) => {
+    return httpInstance({
+        url: '/Person/updateUserPwd',
+        method: 'POST',
+        data:inputInfo
+    })
+}
+

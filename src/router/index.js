@@ -27,6 +27,8 @@ import User from '@/views/User/index.vue'
 import info from '@/views/User/components/userInfo.vue'
 import FaceImage from '@/views/User/components/faceImage.vue'
 import nineVue from '@/views/Home/components/nine.vue'
+import PwdChange from '@/views/User/components/pwdManage.vue'
+
 
 //Tea发布任务相关
 import TaskManage from '@/views/TaskTeacher/index.vue'
@@ -92,7 +94,12 @@ const router = createRouter({
                 {
                   path: '/faceImage',
                   component:FaceImage
+                },
+                {
+                  path: '/pwdChange',
+                  component:PwdChange
                 }
+
                 
               ]
             },

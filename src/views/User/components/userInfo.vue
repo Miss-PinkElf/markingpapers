@@ -12,7 +12,10 @@ onMounted(() => {
 })
 const onSubmit = async () => {
 
-  console.log("personInfo",info.value);
+  console.log("personInfo", info.value);
+  const { userInfo } = useUserStore();
+  userInfo.data = info.value;
+  //应该更新一下store中的info
  await updateUserInfoAPI(info.value);
 }
 </script>
