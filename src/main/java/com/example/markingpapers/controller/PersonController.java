@@ -146,6 +146,7 @@ public class PersonController {
         return Result.success();
     }
 
+
     @GetMapping("/getCourseName")
     public Result getCourseName(@RequestParam Integer course_id)
     {

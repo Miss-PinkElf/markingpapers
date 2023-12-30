@@ -28,7 +28,6 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
             return true;
         }
 
-
         System.out.println("prehandle -----");
 /*
         Enumeration<String> headerNames = request.getHeaderNames();
@@ -36,13 +35,11 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
             String headerName = headerNames.nextElement();
             log.info(headerName + ": " + request.getHeader(headerName));
         }*/
-
         //获取请求的url
         String url =request.getRequestURI().toString();
         log.info("请求的url{}",url);
 //        判断url是否包含login
-
-        if(url.contains("Login")||url.contains("staticFile"))
+        if(url.contains("Login")||url.contains("staticFile")||url.contains("sign")||url.contains("queryPerson")||url.contains("sendEmailCode"))
         {
             log.info("登录操作 放行");
             return true;
