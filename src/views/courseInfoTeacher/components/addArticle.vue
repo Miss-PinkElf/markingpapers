@@ -134,7 +134,25 @@ const editorConfig = {
         const href = "";
         insertFn(url, alt, href)
       },
-    }
+    },
+    uploadVideo: {
+      //上传视频
+      fieldName: 'file',
+      server: 'http://localhost:8080/upload/file',
+      maxFileSize: 100 * 1024 * 1024,
+      headers: {
+        token: userInfo.data.token,
+      },
+      customInsert(res, insertFn) {                  // JS 语法
+        // res 即服务端的返回结果
+
+        // 从 res 中找到 url alt href ，然后插入图片
+        console.log(res);
+        const url = res.data;
+        insertFn(url)
+      },
+
+    },
 
     // 其他菜单配置...
   },

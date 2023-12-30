@@ -121,7 +121,7 @@ function submitUpload() {
 // 点击下载模板
 function downloadTemplate() {
   // 假设 'template.xlsx' 是你的模板文件名
-  const url = 'http://localhost:8080/importUserTemplate-alliance.xls'; // 更改为你的模板文件路径
+  const url = 'http://localhost:8080/staticFile/importUserTemplate-alliance.xls'; // 更改为你的模板文件路径
   window.open(url, '_blank');
 }
 //成功上传

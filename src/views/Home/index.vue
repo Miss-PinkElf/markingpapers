@@ -32,9 +32,9 @@ const imageSrc = new URL('../views/Layout/image.jpg', import.meta.url).href;
                 <template #title>Group 1</template>
                 <el-menu-item index="1-1"  @click="$router.replace('/courseList')">我的课程</el-menu-item>
                 <el-menu-item index="1-2"  @click="$router.replace('/userInfo')">我的信息</el-menu-item>
-                <el-menu-item index="1-3"  @click="$router.replace('/nine')">九宫格</el-menu-item>
+             <!--    <el-menu-item index="1-3"  @click="$router.replace('/nine')">九宫格</el-menu-item>
                 <el-menu-item index="1-4"  @click="$router.replace('/chapter')">章节测试</el-menu-item>
-                <el-menu-item index="1-4"  @click="$router.replace('/chapterTree')">章节Tree测试</el-menu-item>
+                <el-menu-item index="1-4"  @click="$router.replace('/chapterTree')">章节Tree测试</el-menu-item> -->
               
               </el-menu-item-group>
             
