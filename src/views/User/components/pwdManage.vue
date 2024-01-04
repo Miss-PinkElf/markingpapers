@@ -61,7 +61,7 @@ const rules = {
 
 
 }
-//发送验证码
+//发送验证码 这个有bug，未修，就是验证码错误后会清除定时器，就是变成可点击
 const disabled = ref(true);
 const codeMessage = ref('发送验证码');
 let time = ref(60);
