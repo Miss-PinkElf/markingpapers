@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue';
 import { useUserStore } from '@/stores/userStore';
 import { useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
-import {createCourseAPI} from '@/apis/user'
+import { createCourseAPI } from '@/apis/user'
 const router = useRouter();
 // 假设 courses 是一个包含课程信息的数组
 const courses = ref([]);
@@ -14,22 +14,37 @@ const dialogFormVisible = ref(false);
 const courseInfo = ref({
   course_name: '',
   person_id: '',
-  person_name:''
+  person_name: ''
 })
 const createCourse = () => {
   dialogFormVisible.value = true
 }
-const submit_course =async () => {
-  const { userInfo } = useUserStore();
-  courseInfo.value.person_id = userInfo.data.id;
-  courseInfo.value.person_name = userInfo.data.realName;
-  await createCourseAPI(courseInfo.value);
-  ElMessage({
-    message: '创建成功',
-    type: 'success',
+//不能为空
+const rules = {
+  course_name: [
+    {
+      required: true, message: '课程名不能为空', trigger: 'blur'
+    }
+  ]
+}
+const courseInfoRef = ref(null);
+
+const submit_course = async () => {
+  courseInfoRef.value?.validate(async (valid) => {
+    if (valid) {
+      const { userInfo } = useUserStore();
+      courseInfo.value.person_id = userInfo.data.id;
+      courseInfo.value.person_name = userInfo.data.realName;
+      await createCourseAPI(courseInfo.value);
+      ElMessage({
+        message: '创建成功',
+        type: 'success',
+      })
+      dialogFormVisible.value = false;
+      courseInfo.value.course_name = '';
+    }
   })
-  dialogFormVisible.value = false;
-  courseInfo.value.course_name = '';
+
 }
 const getCourseListMyself = () => {
 
@@ -84,6 +99,7 @@ onMounted(async () => {
   getCourseListMyself();
 })
 
+
 </script>
 
 <template>
@@ -96,27 +112,27 @@ onMounted(async () => {
 
       <el-main>
 
-<!-- 创建课程对话框 -->
+        <!-- 创建课程对话框 -->
         <el-dialog v-model="dialogFormVisible" title="课程信息">
-        <el-form :model="courseInfo" ref="courseInfoRef" >
-            <el-form-item label="课程名称" :label-width="formLabelWidth" prop="course_id">
-                <el-input v-model="courseInfo.course_name" autocomplete="off" />
+          <el-form :model="courseInfo" ref="courseInfoRef" :rules="rules">
+            <el-form-item label="课程名称" :label-width="formLabelWidth" prop="course_name">
+              <el-input v-model="courseInfo.course_name" autocomplete="off" />
             </el-form-item>
-        </el-form>
-        <template #footer>
+          </el-form>
+          <template #footer>
             <span class="dialog-footer">
-                <el-button @click="dialogFormVisible = false">Cancel</el-button>
-                <el-button type="primary" @click="submit_course">
-                    Confirm
-                </el-button>
+              <el-button @click="dialogFormVisible = false">Cancel</el-button>
+              <el-button type="primary" @click="submit_course">
+                Confirm
+              </el-button>
             </span>
-        </template>
-    </el-dialog>
+          </template>
+        </el-dialog>
 
 
         <el-row :gutter="20">
 
-          <el-col :span="6" v-if="selectTab==='taught'">
+          <el-col :span="6" v-if="selectTab === 'taught'">
             <el-card style="margin-top: 10px;">
               <img src="/public/courseImage.png" class="image" />
               <div style="padding: 14px">

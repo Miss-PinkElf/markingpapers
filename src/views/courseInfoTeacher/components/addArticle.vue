@@ -5,20 +5,20 @@ import { onBeforeUnmount, ref, shallowRef, onMounted } from 'vue'
 import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
 import { Boot } from '@wangeditor/editor'
 import attachmentModule from '@wangeditor/plugin-upload-attachment'
-import {CreateHomeWorkAPI} from '@/apis/teacher'
+import { CreateHomeWorkAPI } from '@/apis/teacher'
 import moment from 'moment';
 import { useUserStore } from '@/stores/userStore';
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus';
 const { userInfo } = useUserStore();
 const route = useRoute();
- 
+
 // 注册。要在创建编辑器之前注册，且只能注册一次，一定要判断，不可重复注册。
 if (Boot.plugins.length < 13) {
   //判断如果已经插入进去，不在二次插入
   Boot.registerModule(attachmentModule);
 }
- 
+
 
 const homeworkInfo = ref({
 
@@ -27,7 +27,7 @@ const homeworkInfo = ref({
   begin_time: '',
   end_time: '',
   class_id: route.params.id,
-  status:1
+  status: 1
 });
 const range_time = ref([]);
 onMounted(() => {
@@ -38,36 +38,48 @@ onMounted(() => {
 })
 
 const initDetail = () => {
-  
-  
+
+
 }
 const formatDateTime = (date) => {
   return moment(date).format('YYYY-MM-DDTHH:mm:ss');
 };
-
+const rules = {
+  title: [
+    { required: true, message: '标题不为空', trigger: 'blur' }
+  ]
+}
+const homeworkRef = ref(null);
 const submit = async () => {
-
-  homeworkInfo.value.begin_time = (range_time.value[0]);
-  homeworkInfo.value.end_time = (range_time.value[1]);
-
-/*    homeworkInfo.value.begin_time = formatDateTime(range_time[0]);
-  homeworkInfo.value.end_time = formatDateTime(range_time[1]); */
-
-  homeworkInfo.value.content = valueHtml.value;
-  console.log("addHomework homeworkInfo : ", homeworkInfo.value);
-  console.log("course_id : ",route.params.id);
-  const res = await CreateHomeWorkAPI(homeworkInfo.value);
   
-  ElMessage({
-    message: '添加成功',
-    type:'success'
+  homeworkRef.value?.validate(async (valid) => {
+    if (valid) {
+
+      homeworkInfo.value.begin_time = (range_time.value[0]);
+      homeworkInfo.value.end_time = (range_time.value[1]);
+
+      /*    homeworkInfo.value.begin_time = formatDateTime(range_time[0]);
+        homeworkInfo.value.end_time = formatDateTime(range_time[1]); */
+
+      homeworkInfo.value.content = valueHtml.value;
+      console.log("addHomework homeworkInfo : ", homeworkInfo.value);
+      console.log("course_id : ", route.params.id);
+      const res = await CreateHomeWorkAPI(homeworkInfo.value);
+
+      ElMessage({
+        message: '添加成功',
+        type: 'success'
+      })
+
+      setTimeout(() => {
+        window.close();
+      }, 500);
+
+
+    }
   })
-  
-  setTimeout(() => {
-  window.close();
-}, 500); 
 
-  
+
 }
 
 
@@ -177,20 +189,21 @@ const handleCreated = (editor) => {
 <template>
   <el-button @click="submit">提交</el-button>
 
-  <el-form :model="homeworkInfo" label-width="70px" style="margin-left: 50px; margin-top: 20px;">
-    <el-form-item label="Title">
+  <el-form :model="homeworkInfo" :rules="rules" ref="homeworkRef" label-width="70px"
+    style="margin-left: 50px; margin-top: 20px;">
+    <el-form-item label="Title" prop="title">
       <el-input v-model="homeworkInfo.title" style="width: 200px;" />
     </el-form-item>
     <el-form-item label="时间" style="width: 600px;">
       <el-date-picker v-model="range_time" type="datetimerange" start-placeholder="开始日期" end-placeholder="结束日期"
-      format="YYYY-MM-DDTHH:mm:ss" style="width: 200px;" />
+        format="YYYY-MM-DDTHH:mm:ss" style="width: 200px;" />
     </el-form-item>
   </el-form>
 
 
   <div style="border: 1px solid #ccc">
-    <Toolbar style="border-bottom: 1px solid #ccc" :editor="editorRef" :defaultConfig="toolbarConfig"  />
-    <Editor style="height: 500px; overflow-y: hidden;" v-model="valueHtml" :defaultConfig="editorConfig" 
+    <Toolbar style="border-bottom: 1px solid #ccc" :editor="editorRef" :defaultConfig="toolbarConfig" />
+    <Editor style="height: 500px; overflow-y: hidden;" v-model="valueHtml" :defaultConfig="editorConfig"
       @onCreated="handleCreated" />
   </div>
 </template>

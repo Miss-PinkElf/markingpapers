@@ -25,6 +25,10 @@ const onSubmit = async () => {
       console.log("res : ", res);
       if (res.data.code === 1) {
         router.replace({ path: '/home' })
+        ElMessage({
+          message: '登录成功',
+          type: 'success',
+        })
       }
       else {
         ElMessage({

@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { getHomeworkTeaContentAPI, getHomeworkStuContentAPI,markingAPI } from '@/apis/teacher'
+import { getHomeworkTeaContentAPI, getHomeworkStuContentAPI, markingAPI } from '@/apis/teacher'
 import { ElMessage } from 'element-plus';
 const router = useRouter();
 const route = useRoute();
@@ -15,7 +15,7 @@ const scoreInfo = ref({
     person_id: person_id,
     homework_id: homework_id,
     score: '',
-    notes:''
+    notes: ''
 
 });
 const initDetail = async () => {
@@ -44,14 +44,49 @@ const initDetail = async () => {
     console.log("stu : ", stuContent.value);
 
 }
+const rules = {
+    score: [
+        { required: true, message: '分数不能为空', trigger: 'blur' },
+        {
+            validator: (rule, value, callback) => {
+                if (!value) {
+                    return callback();
+                }
+                const number = parseFloat(value);
+                if (isNaN(number)) {
+                    callback(new Error('分数必须是数字'));
+                } else {
+                    callback();
+                }
+            },
+            trigger: 'blur'
+        },
+        {
+            validator: (rule, value, callback) => {
+                if (value < 0 || value > 100) {
+                    callback(new Error('分数必须在0到100之间'));
+                } else {
+                    callback();
+                }
+            },
+            trigger: 'blur'
+        }
+    ]
+}
+const scoreInfoRef = ref(null);
 const submit = async () => {
-    console.log("scoreInfo", scoreInfo.value);
-    const res = await markingAPI(scoreInfo.value);
-    ElMessage({
-        message: '批改成功',
-        type:'success'
+    scoreInfoRef.value?.validator(async (valid) => {
+        if (valid) {
+            console.log("scoreInfo", scoreInfo.value);
+            const res = await markingAPI(scoreInfo.value);
+            ElMessage({
+                message: '批改成功',
+                type: 'success'
+            })
+            router.push({ path: `/marking/${course_id}/${homework_id}` })
+
+        }
     })
-    router.push({path:`/marking/${course_id}/${homework_id}`})
 
 }
 onMounted(() => {
@@ -76,19 +111,19 @@ onMounted(() => {
     <br>
     <br>
     <br>
-    <el-form :model="scoreInfo">
-        <el-form-item label="分数" >
+    <el-form :model="scoreInfo" :rules="rules" ref="scoreInfoRef">
+        <el-form-item label="分数" prop="score">
             <el-input v-model="scoreInfo.score" style="width: 100px;" />
         </el-form-item>
 
-        <el-form-item label="评语">
-            <el-input v-model="scoreInfo.notes" type="textarea" style="width:200px;"/>
+        <el-form-item label="评语" prop="notes">
+            <el-input v-model="scoreInfo.notes" type="textarea" style="width:200px;" />
         </el-form-item>
 
         <el-form-item label="">
-           <el-button @click="submit"> 提交 </el-button>
+            <el-button @click="submit"> 提交 </el-button>
         </el-form-item>
 
-        
+
     </el-form>
 </template>
