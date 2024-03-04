@@ -5,7 +5,9 @@ import router from "@/router";
 import { useUserStore } from '@/stores/userStore';
 const httpInstance = axios.create(
     {
+        //'http://127.0.0.1:8080'
         baseURL: 'http://127.0.0.1:8080',
+        //baseURL: 'http://misspinkelf.nat300.top',
         timeout:5000
     }
     
@@ -26,10 +28,12 @@ httpInstance.interceptors.request.use(config => {
 
 
 httpInstance.interceptors.response.use(res => res, e => {
+    console.log("in response",e);
     if (e.response) {
 
         if (e.response.status === 401)
         {
+            console.log("未登录！！！！");
             const userStore = useUserStore();
             userStore.clearUserInfo();
             router.push({ path:'/login'})

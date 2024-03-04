@@ -112,7 +112,7 @@ const rules = {
 <template>
   <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" :ellipsis="false" @select="handleSelect">
     <el-menu-item index="0" style="width: 200px;">
-      <img style="width: 200px;" src="/images/logo.png" />
+      <img style="width: 150px;" src="/public/3.png" /> <!-- /images/logo.png -->
     </el-menu-item>
 
     <div class="flex-grow" />

@@ -144,7 +144,8 @@ onMounted(async () => {
           <!-- 循环遍历课程或项目数组 -->
           <el-col :span="6" v-for="item in courses" :key="item.id">
             <el-card style="margin-top: 10px;">
-              <img :src="item.imageSrc" class="image" />
+<!--               <img :src="item.imageSrc" class="image" /> -->
+              <img src="/public/4.png" class="image" />
               <div style="padding: 14px">
                 <span>{{ item.course_name }}</span>
                 <div class="bottom clearfix">
@@ -178,7 +179,7 @@ onMounted(async () => {
 }
 
 .active {
-  background-color: blue;
+  background-color: black;
   color: white;
 
 }
