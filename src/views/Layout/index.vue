@@ -5,7 +5,7 @@ import router from '@/router';
 </script>
 
 <template>
-    <div class="common-layout" style="margin-left: 0px; background-color: aquamarine;">
+    <div class="common-layout" style="margin-left: 0px;">
       <el-container style="margin-left: 0px;">
         <el-header style="height: 130px;"> 
           <HeaderNew></HeaderNew>

@@ -145,7 +145,7 @@ onMounted(async () => {
           <el-col :span="6" v-for="item in courses" :key="item.id">
             <el-card style="margin-top: 10px;">
 <!--               <img :src="item.imageSrc" class="image" /> -->
-              <img src="/public/4.png" class="image" />
+              <img src="/public/courseImage.png" class="image" />
               <div style="padding: 14px">
                 <span>{{ item.course_name }}</span>
                 <div class="bottom clearfix">
@@ -179,7 +179,7 @@ onMounted(async () => {
 }
 
 .active {
-  background-color: black;
+  background-color: blue;
   color: white;
 
 }
