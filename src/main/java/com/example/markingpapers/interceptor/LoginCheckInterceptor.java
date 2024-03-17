@@ -21,9 +21,16 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
     @Override//目标资源运行前 之前 true 放行
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
 
+
+     /*   response.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5173");
+        response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+        response.setHeader("Access-Control-Allow-Headers", "*");
+        response.setHeader("Access-Control-Allow-Credentials", "true");
+*/
+
         //还是用预检
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
-            System.out.println("op");
+            System.out.println("拦截器中 预检 op");
             response.setStatus(HttpServletResponse.SC_OK);//
             return true;
         }

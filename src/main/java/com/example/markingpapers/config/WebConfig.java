@@ -26,7 +26,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**") // 允许跨域的路径
-                .allowedOrigins("http://127.0.0.1:5173") // 前端服务器地址
+                .allowedOrigins("http://127.0.0.1","http://127.0.0.1:5173", "http://misspinkelf.nat300.top/","http://h5mnu3.natappfree.cc")// 前端服务器地址 allowedOrigins("http://127.0.0.1:5173") // 前端服务器地址
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // 允许的HTTP方法
                 .allowedHeaders("*") // 允许所有头
                 .allowCredentials(true) // 是否允许证书（cookies）
@@ -38,7 +38,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(loginCheckInterceptor).addPathPatterns("/**").excludePathPatterns("/Login");//拦截所有资源
     }
 
-  // @Bean
+   //@Bean
     public FilterRegistrationBean<LoginCheckFilter> loggingFilter() {
         FilterRegistrationBean<LoginCheckFilter> registrationBean = new FilterRegistrationBean<>();
         registrationBean.setFilter(new LoginCheckFilter());

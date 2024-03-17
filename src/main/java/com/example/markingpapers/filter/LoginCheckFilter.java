@@ -28,19 +28,30 @@ public class LoginCheckFilter implements Filter {
 
         HttpServletRequest request = (HttpServletRequest) servletRequest;
         HttpServletResponse response = (HttpServletResponse) servletResponse;
-        response.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5173");
+
+        // 获取请求的IP地址
+        String ipAddress = request.getHeader("X-FORWARDED-FOR");
+        if (ipAddress == null) {
+            ipAddress = request.getRemoteAddr();
+        }
+        System.out.println("Request IP Address: " + ipAddress);
+
+        // 设置CORS相关的响应头
+        response.setHeader("Access-Control-Allow-Origin", "http://ineb99.natappfree.cc");
         response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
         response.setHeader("Access-Control-Allow-Headers", "*");
         response.setHeader("Access-Control-Allow-Credentials", "true");
 
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
-            System.out.println("op");
-            response.setStatus(HttpServletResponse.SC_OK);//
+            System.out.println("过滤器中 预检op");
+            response.setStatus(HttpServletResponse.SC_OK);
+            System.out.println("返回可以跨域");
+            //filterChain.doFilter(servletRequest, servletResponse);
         } else {
             //获取请求url
             String url = request.getRequestURI().toString();
             log.info("请求的url{}", url);
-            if (url.contains("Login")) {
+            if (url.contains("Login")||url.contains("staticFile")||url.contains("sign")||url.contains("queryPerson")||url.contains("sendEmailCode")) {
                 log.info("包含login 放行");
                 filterChain.doFilter(servletRequest, servletResponse);
                 return;

@@ -7,6 +7,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
@@ -27,12 +28,20 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(Result.error("token 解析失败 重新登录"), HttpStatus.UNAUTHORIZED);
     }
 
-    // 处理其他异常
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<Result> handleException(Exception ex) {
-        ex.printStackTrace();
-        log.info("--出错了--");
-        return new ResponseEntity<>(Result.error("对不起，操作失败，请联系管理员"), HttpStatus.INTERNAL_SERVER_ERROR);
+    @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN) // 设置为 403 Forbidden 状态
+    public ResponseEntity<Result> handleIllegalStateException(IllegalStateException e) {
+        // 打印堆栈跟踪（可选）
+        e.printStackTrace();
+
+        // 记录日志（可选）
+        log.info("权限异常：", e);
+
+        // 返回带有自定义错误消息的 Result 对象
+        return new ResponseEntity<>(Result.error("无权限访问"), HttpStatus.FORBIDDEN);
     }
+
+
+
 }
 

@@ -4,7 +4,9 @@ import com.example.markingpapers.pojo.*;
 import com.example.markingpapers.service.*;
 import com.example.markingpapers.utils.LocalUpLoadUtils;
 import com.example.markingpapers.utils.ReadExcelUtils;
+import io.jsonwebtoken.Claims;
 import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.FileNotFoundException;
@@ -13,9 +15,30 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.example.markingpapers.utils.JwtUtils.parseJWT;
+
+abstract class baseController{
+
+    @Resource(name = "personCourseServiceImpl")
+    PersonCourseService personCourseService;
+    protected HttpServletRequest request;
+    @ModelAttribute
+    public void setRequest(HttpServletRequest request){
+        this.request=request;
+
+    }
+    protected void isValid(Integer course_id){
+        String token=request.getHeader("token");
+        Claims claims = parseJWT(token);
+        String person_id= (String) claims.get("person_id");
+        PersonCourse personCourse=personCourseService.isJoin(person_id,course_id);
+        if(personCourse.getStatus()!=1)
+            throw new IllegalStateException("用户无权限访问此课程");
+    }
+}
 @RestController
 @RequestMapping("/Teacher")
-public class TeacherController {
+public class TeacherController extends baseController{
 
     @Resource(name = "homeworkImpl")
     HomeworkService homeworkService;
@@ -39,6 +62,8 @@ public class TeacherController {
     @PostMapping("/addHomework")
     public Result addHomework(@RequestBody Homework homeworkInfo)
     {
+        //Integer course_id=homeworkInfo.getClass_id();
+        //isValid(course_id);
 
         System.out.println(homeworkInfo);
         homeworkService.addOne(homeworkInfo);
@@ -48,6 +73,7 @@ public class TeacherController {
     @GetMapping ("/getHomeworkList")
     public Result getHomeworkList(@RequestParam Integer course_id,@RequestParam Integer homework_id)
     {
+
         System.out.println("course_id : "+course_id+ " home_id : "+homework_id);
         // 获取谁报了这门课  然后查 谁写了这门课的什么作业
 
